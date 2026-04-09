@@ -1,16 +1,16 @@
-# infix
+# curly-infix
 
 
 Use:
 
-#lang reader infix
+#lang reader curly-infix
 
 or:
 
-#reader infix
+#reader curly-infix
 
 
-Install as a package with the [package manager](https://pkgs.racket-lang.org/package/infix) (could be a few hours delay from github.com to pkgs.racket-lang.org) or from Gitlab source code.
+Install as a package with the [package manager](https://pkgs.racket-lang.org/package/curly-infix) (could be a few hours delay from github.com to pkgs.racket-lang.org) or from Gitlab source code.
 
 <!-- 
 ## 💙 Support My Work
