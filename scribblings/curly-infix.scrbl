@@ -1,31 +1,31 @@
 #lang scribble/manual
 
-@title{infix-prefix-postfix reader for DrRacket}
+@title{curly-infix reader for DrRacket}
 
 @author[(author+email "Damien MATTEI" "Damien.MATTEI@univ-cotedazur.fr")]
 
-@bold{Infix,prefix,postfix notation reader for DrRacket}
+@bold{curly-infix notation reader for DrRacket}
 
 Install as a package.
  
 Use:
 
-#lang reader infix-prefix-postfix
+#lang reader curly-infix
 
 or:
 
-@defmodule[infix-prefix-postfix #:reader]{
-This reader package provides the Infix,prefix,postfix notation reader/parser for DrRacket.
+@defmodule[curly-infix #:reader]{
+This reader package provides the curly-infix reader/parser for DrRacket.
 
-Source code: @url["https://gitlab.com/damien.mattei/infix-prefix-postfix"]
+Source code: @url["https://github.com/damien-mattei/curly-infix"]
 
-Package: @url["https://pkgs.racket-lang.org/package/infix-prefix-postfix"]
+Package: @url["https://pkgs.racket-lang.org/package/curly-infix"]
 }
 
 
 Designed to be used with Scheme+:
 
-@defmodule[Scheme+]{
+@defmodule[Scheme+ #:no-declare #:link-target? #f]{
 This package provides the Scheme+ language definitions.
 
 Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket"]
@@ -34,4 +34,4 @@ Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]
 }
 
 
-This is simply an alias of SRFI-105 Curly Infix for Racket Scheme.
+This is simply an alias of SRFI-105 Curly Infix for Racket Scheme: @url["https://pkgs.racket-lang.org/package/SRFI-105-for-Racket"]
