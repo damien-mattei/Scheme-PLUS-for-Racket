@@ -50,6 +50,10 @@ It writes on the standard output the Racket code that the reader gives to the co
 The type annotation and inference system to improve speed to top is now available, see version 2.0 below.
 <br>
 
+**Changes of version 3.4:**
+
+Datum comments in a list: ```#;#;``` now comments two datums and ```#;#;#;``` three, as in Racket: ```(list 1 #;#;2 3 4)``` is ```(1 4)```, it was ```(1 3 4)```. With SRFI 105 version 17.3, where a ```#;``` at the top level of the file drops the next datum again.
+
 **Changes of version 3.3:**
 
 A parsing directive (```#!curly-infix```, ```#!sweet```, ```#!no-sweet```) written just after a pragma of the strict mode (```BEGIN-STRICT-SRFI-105-REGION``` or ```END-STRICT-SRFI-105-REGION```) in sweet-expressions now changes the reading of the file. Before, the reader read the datum after the pragma itself and the directive was ignored: after ```END-STRICT-SRFI-105-REGION``` and ```#!curly-infix```, ```(define a 1)(define b 2)``` was read in sweet-expressions as the call ```((define a 1) define b 2)```.
