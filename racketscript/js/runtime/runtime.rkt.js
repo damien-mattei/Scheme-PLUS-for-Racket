@@ -1,0 +1,1 @@
+import * as $rjs_core from './core.js';import * as M0 from "./lib.rkt.js";var values = function() {var vals68 = M0.Core.argumentsToArray(arguments);if ((vals68.length===1)!==false) {var if_res79 = vals68[0];} else {var if_res79 = M0.Values.make(vals68);}return if_res79;};var __rjs_quoted__ = {};export { __rjs_quoted__,values };

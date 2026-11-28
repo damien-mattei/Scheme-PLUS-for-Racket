@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mandelbrot set in Scheme+</title>
+<style>
+  body { font-family: sans-serif; max-width: 60em; margin: 2em auto; padding: 0 1em; color: #222; background: #fff; }
+  canvas { max-width: 100%; height: auto; background: #000; }
+  pre.source { background: #fcfcfc; border: 1px solid #ddd; padding: 1em; overflow-x: auto; line-height: 1.4; font-size: 0.9em; }
+  h2.source-title { font-family: monospace; font-size: 1.05em; margin-top: 2em; }
+  /* the colors of DrRacket */
+  .comment { color: #c2741f; } .constant { color: #228b22; } .parenthesis { color: #84603d; }
+  .symbol { color: #262680; } .other { color: #777; }
+</style>
+</head>
+<body>
+
+<h1>The Mandelbrot set in Scheme+</h1>
+
+<p>Computed by your browser: <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racketscript/mandelbrot%2B.rkt">mandelbrot+.rkt</a>
+(the computation) and <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racketscript/mandelbrot-canvas%2B.rkt">mandelbrot-canvas+.rkt</a>
+(the drawing in the canvas), Scheme+ programs compiled to JavaScript by RacketScript.
+In DrRacket, <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racketscript/mandelbrot-ascii%2B.rkt">mandelbrot-ascii+.rkt</a>
+draws it with characters. <a href="index.html">Back</a></p>
+
+<canvas id="mandelbrot" width="800" height="560"></canvas>
+<p id="info">computing ...</p>
+
+<h2 class="source-title">mandelbrot-canvas+.rkt</h2>
+<pre class="source"><span class="other">#lang reader</span> <span class="symbol">SRFI-105</span>
+
+<span class="comment">;; The Mandelbrot set drawn in a canvas of a web page , with RacketScript.</span>
+
+<span class="comment">;; Author: Damien Mattei</span>
+
+<span class="comment">;; For a web browser only : this program uses the JavaScript of the page (the canvas) through the interoperability</span>
+<span class="comment">;; of RacketScript (racketscript/interop : $ , $/:= , $/str , and $&gt; renamed js-call : Scheme+ has its own $&gt;) , so it</span>
+<span class="comment">;; does not run in DrRacket or Racket ; the computation itself , mandelbrot+.rkt , runs everywhere (see</span>
+<span class="comment">;; mandelbrot-ascii+.rkt).</span>
+<span class="comment">;;</span>
+<span class="comment">;;   racks -d js mandelbrot-canvas+.rkt</span>
+<span class="comment">;; then the page mandelbrot.html , served by a web server (see build.sh) : it has a canvas with the id mandelbrot</span>
+<span class="comment">;; and a paragraph with the id info.</span>
+
+<span class="parenthesis">(</span><span class="symbol">require</span> <span class="symbol">Scheme+</span>
+         <span class="parenthesis">(</span><span class="symbol">rename-in</span> <span class="symbol">racketscript/interop</span> <span class="parenthesis">(</span><span class="symbol">$&gt;</span> <span class="symbol">js-call</span><span class="parenthesis">)</span><span class="parenthesis">)</span> <span class="comment">; (js-call object (method argument ...)) : object.method(argument ...)</span>
+         <span class="constant">"mandelbrot+.rkt"</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">{</span><span class="symbol">page</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="constant">'</span><span class="symbol">document</span><span class="parenthesis">)</span><span class="parenthesis">}</span> <span class="comment">; the document of the page (not named document : RacketScript keeps the name , and the</span>
+                       <span class="comment">; variable would hide the document of JavaScript)</span>
+<span class="parenthesis">{</span><span class="symbol">canvas</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">js-call</span> <span class="symbol">page</span> <span class="parenthesis">(</span><span class="symbol">getElementById</span> <span class="parenthesis">(</span><span class="symbol">$/str</span> <span class="constant">"mandelbrot"</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">context</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">js-call</span> <span class="symbol">canvas</span> <span class="parenthesis">(</span><span class="symbol">getContext</span> <span class="parenthesis">(</span><span class="symbol">$/str</span> <span class="constant">"2d"</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">width</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="symbol">canvas</span> <span class="constant">'</span><span class="symbol">width</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">height</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="symbol">canvas</span> <span class="constant">'</span><span class="symbol">height</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">image</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">js-call</span> <span class="symbol">context</span> <span class="parenthesis">(</span><span class="symbol">createImageData</span> <span class="symbol">width</span> <span class="symbol">height</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">pixels</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="symbol">image</span> <span class="constant">'</span><span class="symbol">data</span><span class="parenthesis">)</span><span class="parenthesis">}</span> <span class="comment">; red , green , blue , opacity of each pixel , from 0 to 255</span>
+
+<span class="parenthesis">{</span><span class="symbol">max-iterations</span> <span class="symbol">⥆</span> <span class="constant">256</span><span class="parenthesis">}</span>
+
+<span class="comment">;; the rectangle of the complex plane , with the proportions of the canvas</span>
+<span class="parenthesis">{</span><span class="symbol">x-min</span> <span class="symbol">⥆</span> <span class="constant">-2.2</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">x-max</span> <span class="symbol">⥆</span> <span class="constant">0.8</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">y-max</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">x-max</span> <span class="symbol">-</span> <span class="symbol">x-min</span><span class="parenthesis">)</span> <span class="symbol">·</span> <span class="symbol">height</span> <span class="symbol">/</span> <span class="symbol">width</span> <span class="symbol">/</span> <span class="constant">2</span><span class="parenthesis">}</span>
+
+<span class="parenthesis">{</span><span class="symbol">start</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">js-call</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="constant">'</span><span class="symbol">Date</span><span class="parenthesis">)</span> <span class="parenthesis">(</span><span class="symbol">now</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+
+<span class="parenthesis">(</span><span class="symbol">for</span> <span class="parenthesis">(</span><span class="parenthesis">{</span><span class="symbol">row</span> <span class="symbol">⥆</span> <span class="constant">0</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">row</span> <span class="symbol">&lt;</span> <span class="symbol">height</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">row</span> <span class="symbol">←</span> <span class="symbol">row</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+  <span class="parenthesis">{</span><span class="symbol">cy</span> <span class="symbol">⥆</span> <span class="symbol">y-max</span> <span class="symbol">-</span> <span class="symbol">row</span> <span class="symbol">·</span> <span class="constant">2</span> <span class="symbol">·</span> <span class="symbol">y-max</span> <span class="symbol">/</span> <span class="symbol">height</span><span class="parenthesis">}</span>
+  <span class="parenthesis">(</span><span class="symbol">for</span> <span class="parenthesis">(</span><span class="parenthesis">{</span><span class="symbol">column</span> <span class="symbol">⥆</span> <span class="constant">0</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">column</span> <span class="symbol">&lt;</span> <span class="symbol">width</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">column</span> <span class="symbol">←</span> <span class="symbol">column</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+    <span class="parenthesis">{</span><span class="symbol">cx</span> <span class="symbol">⥆</span> <span class="symbol">x-min</span> <span class="symbol">+</span> <span class="symbol">column</span> <span class="symbol">·</span> <span class="parenthesis">(</span><span class="symbol">x-max</span> <span class="symbol">-</span> <span class="symbol">x-min</span><span class="parenthesis">)</span> <span class="symbol">/</span> <span class="symbol">width</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">n</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">mandelbrot-iterations</span> <span class="symbol">cx</span> <span class="symbol">cy</span> <span class="symbol">max-iterations</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">t</span> <span class="symbol">⥆</span> <span class="symbol">n</span> <span class="symbol">/</span> <span class="symbol">max-iterations</span><span class="parenthesis">}</span> <span class="comment">; from 0 to 1 , 1 in the set (black)</span>
+    <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">⥆</span> <span class="constant">4</span> <span class="symbol">·</span> <span class="parenthesis">(</span><span class="symbol">row</span> <span class="symbol">·</span> <span class="symbol">width</span> <span class="symbol">+</span> <span class="symbol">column</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+    <span class="parenthesis">(</span><span class="symbol">$/:=</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="symbol">pixels</span> <span class="symbol">i</span><span class="parenthesis">)</span> <span class="parenthesis">{</span><span class="constant">9</span> <span class="symbol">·</span> <span class="parenthesis">(</span><span class="constant">1</span> <span class="symbol">-</span> <span class="symbol">t</span><span class="parenthesis">)</span> <span class="symbol">·</span> <span class="symbol">t</span> <span class="symbol">³</span> <span class="symbol">·</span> <span class="constant">255</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+    <span class="parenthesis">(</span><span class="symbol">$/:=</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="symbol">pixels</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span> <span class="parenthesis">{</span><span class="constant">15</span> <span class="symbol">·</span> <span class="parenthesis">(</span><span class="constant">1</span> <span class="symbol">-</span> <span class="symbol">t</span><span class="parenthesis">)</span> <span class="symbol">²</span> <span class="symbol">·</span> <span class="symbol">t</span> <span class="symbol">²</span> <span class="symbol">·</span> <span class="constant">255</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+    <span class="parenthesis">(</span><span class="symbol">$/:=</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="symbol">pixels</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">+</span> <span class="constant">2</span><span class="parenthesis">}</span><span class="parenthesis">)</span> <span class="parenthesis">{</span><span class="constant">8.5</span> <span class="symbol">·</span> <span class="parenthesis">(</span><span class="constant">1</span> <span class="symbol">-</span> <span class="symbol">t</span><span class="parenthesis">)</span> <span class="symbol">³</span> <span class="symbol">·</span> <span class="symbol">t</span> <span class="symbol">·</span> <span class="constant">255</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+    <span class="parenthesis">(</span><span class="symbol">$/:=</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="symbol">pixels</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">+</span> <span class="constant">3</span><span class="parenthesis">}</span><span class="parenthesis">)</span> <span class="constant">255</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">(</span><span class="symbol">js-call</span> <span class="symbol">context</span> <span class="parenthesis">(</span><span class="symbol">putImageData</span> <span class="symbol">image</span> <span class="constant">0</span> <span class="constant">0</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">{</span><span class="symbol">elapsed</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">js-call</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="constant">'</span><span class="symbol">Date</span><span class="parenthesis">)</span> <span class="parenthesis">(</span><span class="symbol">now</span><span class="parenthesis">)</span><span class="parenthesis">)</span> <span class="symbol">-</span> <span class="symbol">start</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">$/:=</span> <span class="parenthesis">(</span><span class="symbol">$</span> <span class="parenthesis">(</span><span class="symbol">js-call</span> <span class="symbol">page</span> <span class="parenthesis">(</span><span class="symbol">getElementById</span> <span class="parenthesis">(</span><span class="symbol">$/str</span> <span class="constant">"info"</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span> <span class="constant">'</span><span class="symbol">textContent</span><span class="parenthesis">)</span>
+      <span class="parenthesis">(</span><span class="symbol">$/str</span> <span class="parenthesis">(</span><span class="symbol">string-append</span> <span class="parenthesis">(</span><span class="symbol">number-&gt;string</span> <span class="symbol">width</span><span class="parenthesis">)</span> <span class="constant">" × "</span> <span class="parenthesis">(</span><span class="symbol">number-&gt;string</span> <span class="symbol">height</span><span class="parenthesis">)</span> <span class="constant">" points , "</span>
+                            <span class="parenthesis">(</span><span class="symbol">number-&gt;string</span> <span class="symbol">max-iterations</span><span class="parenthesis">)</span> <span class="constant">" iterations at most , computed in "</span>
+                            <span class="parenthesis">(</span><span class="symbol">number-&gt;string</span> <span class="symbol">elapsed</span><span class="parenthesis">)</span> <span class="constant">" ms"</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+</pre>
+<h2 class="source-title">mandelbrot+.rkt</h2>
+<pre class="source"><span class="other">#lang reader</span> <span class="symbol">SRFI-105</span>
+
+<span class="comment">;; The Mandelbrot set : the number of iterations of z ← z ² + c before |z| &gt; 2 , for a point c = cx + i·cy of the</span>
+<span class="comment">;; complex plane. A module used by mandelbrot-ascii+.rkt (a drawing with characters , in DrRacket , Racket or</span>
+<span class="comment">;; Node.js) and by mandelbrot-canvas+.rkt (a drawing in a canvas of a web page , with RacketScript).</span>
+
+<span class="comment">;; Author: Damien Mattei</span>
+
+<span class="comment">;; z = x + i·y : z ² + c = (x ² - y ² + cx) + i·(2·x·y + cy) , |z| &gt; 2 when x ² + y ² &gt; 4</span>
+<span class="comment">;; (the squares are written x · x : the same floats in Racket and in JavaScript , then the same drawings)</span>
+
+<span class="parenthesis">(</span><span class="symbol">provide</span> <span class="symbol">mandelbrot-iterations</span>
+         <span class="symbol">mandelbrot-iterations-complex</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">(</span><span class="symbol">require</span> <span class="symbol">Scheme+</span><span class="parenthesis">)</span>
+
+
+<span class="comment">;; the number of iterations before |z| &gt; 2 , or max-iterations when z stays in the disk (c is in the set)</span>
+<span class="comment">;; (a while and not a return in a for : with RacketScript a return is made with an exception , slow when it is</span>
+<span class="comment">;; done for each point , about 40 µs in Node.js)</span>
+<span class="parenthesis">(</span><span class="symbol">define</span> <span class="parenthesis">(</span><span class="symbol">mandelbrot-iterations</span> <span class="symbol">cx</span> <span class="symbol">cy</span> <span class="symbol">max-iterations</span><span class="parenthesis">)</span>
+  <span class="parenthesis">{</span><span class="symbol">x</span> <span class="symbol">⥆</span> <span class="constant">0.0</span><span class="parenthesis">}</span>
+  <span class="parenthesis">{</span><span class="symbol">y</span> <span class="symbol">⥆</span> <span class="constant">0.0</span><span class="parenthesis">}</span>
+  <span class="parenthesis">{</span><span class="symbol">n</span> <span class="symbol">⥆</span> <span class="constant">0</span><span class="parenthesis">}</span>
+  <span class="parenthesis">(</span><span class="symbol">while</span> <span class="parenthesis">{</span><span class="parenthesis">(</span><span class="symbol">n</span> <span class="symbol">&lt;</span> <span class="symbol">max-iterations</span><span class="parenthesis">)</span> <span class="symbol">and</span> <span class="parenthesis">(</span><span class="symbol">x</span> <span class="symbol">·</span> <span class="symbol">x</span> <span class="symbol">+</span> <span class="symbol">y</span> <span class="symbol">·</span> <span class="symbol">y</span> <span class="symbol">≤</span> <span class="constant">4.0</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">x-next</span> <span class="symbol">⥆</span> <span class="symbol">x</span> <span class="symbol">·</span> <span class="symbol">x</span> <span class="symbol">-</span> <span class="symbol">y</span> <span class="symbol">·</span> <span class="symbol">y</span> <span class="symbol">+</span> <span class="symbol">cx</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">y</span> <span class="symbol">←</span> <span class="constant">2.0</span> <span class="symbol">·</span> <span class="symbol">x</span> <span class="symbol">·</span> <span class="symbol">y</span> <span class="symbol">+</span> <span class="symbol">cy</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">x</span> <span class="symbol">←</span> <span class="symbol">x-next</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">n</span> <span class="symbol">←</span> <span class="symbol">n</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+  <span class="symbol">n</span><span class="parenthesis">)</span>
+
+
+<span class="comment">;; the same with complex numbers , as in mathematics : z ← z ² + c</span>
+<span class="comment">;; (with RacketScript the complex numbers need the numbers of Scheme , --scheme-numbers , about 200 times slower than</span>
+<span class="comment">;; the numbers of JavaScript ; in Racket this version is faster than the one with two reals)</span>
+<span class="parenthesis">(</span><span class="symbol">define</span> <span class="parenthesis">(</span><span class="symbol">mandelbrot-iterations-complex</span> <span class="symbol">c</span> <span class="symbol">max-iterations</span><span class="parenthesis">)</span>
+  <span class="parenthesis">{</span><span class="symbol">z</span> <span class="symbol">⥆</span> <span class="constant">0</span><span class="parenthesis">}</span>
+  <span class="parenthesis">{</span><span class="symbol">n</span> <span class="symbol">⥆</span> <span class="constant">0</span><span class="parenthesis">}</span>
+  <span class="parenthesis">(</span><span class="symbol">while</span> <span class="parenthesis">{</span><span class="parenthesis">(</span><span class="symbol">n</span> <span class="symbol">&lt;</span> <span class="symbol">max-iterations</span><span class="parenthesis">)</span> <span class="symbol">and</span> <span class="parenthesis">(</span><span class="parenthesis">(</span><span class="symbol">magnitude</span> <span class="symbol">z</span><span class="parenthesis">)</span> <span class="symbol">≤</span> <span class="constant">2</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">z</span> <span class="symbol">←</span> <span class="symbol">z</span> <span class="symbol">²</span> <span class="symbol">+</span> <span class="symbol">c</span><span class="parenthesis">}</span>
+    <span class="parenthesis">{</span><span class="symbol">n</span> <span class="symbol">←</span> <span class="symbol">n</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+  <span class="symbol">n</span><span class="parenthesis">)</span>
+</pre>
+
+<script type="module" src="js/modules/mandelbrot-canvas+.rkt.js"></script>
+
+</body>
+</html>

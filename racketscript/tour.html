@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tour of Scheme+</title>
+<style>
+  body { font-family: sans-serif; max-width: 60em; margin: 2em auto; padding: 0 1em; color: #222; background: #fff; }
+  pre { background: #f6f6f6; padding: 1em; overflow-x: auto; line-height: 1.4; }
+  pre.source { background: #fcfcfc; border: 1px solid #ddd; padding: 1em; overflow-x: auto; line-height: 1.4; font-size: 0.9em; }
+  h2.source-title { font-family: monospace; font-size: 1.05em; margin-top: 2em; }
+  /* the colors of DrRacket */
+  .comment { color: #c2741f; } .constant { color: #228b22; } .parenthesis { color: #84603d; }
+  .symbol { color: #262680; } .other { color: #777; }
+</style>
+</head>
+<body>
+
+<h1>A tour of Scheme+</h1>
+
+<p>The output of <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racketscript/tour%2B.rkt">tour+.rkt</a>,
+a Scheme+ program compiled to JavaScript by RacketScript and run by your browser.
+The same program gives the same output in Racket and in DrRacket. <a href="index.html">Back</a></p>
+
+<pre id="output"></pre>
+
+<h2 class="source-title">tour+.rkt</h2>
+<pre class="source"><span class="other">#lang reader</span> <span class="symbol">SRFI-105</span>
+
+<span class="comment">;; A tour of Scheme+ : the curly infix expressions and the forms of Scheme+ , in a program that runs the same in</span>
+<span class="comment">;; Racket and in JavaScript (compiled by RacketScript).</span>
+
+<span class="comment">;; Author: Damien Mattei</span>
+
+<span class="comment">;; In DrRacket : open this file and click Run (or in a terminal : racket tour+.rkt).</span>
+<span class="comment">;;</span>
+<span class="comment">;; In JavaScript , with RacketScript (raco pkg install racketscript , it needs Node.js) :</span>
+<span class="comment">;;   racks -d js tour+.rkt</span>
+<span class="comment">;;   node js/modules/tour+.rkt.js</span>
+<span class="comment">;; and in a web browser : the page tour.html (see build.sh).</span>
+<span class="comment">;;</span>
+<span class="comment">;; The output is the same in Racket , in Node.js and in the browser.</span>
+
+<span class="parenthesis">(</span><span class="symbol">require</span> <span class="symbol">Scheme+</span><span class="parenthesis">)</span>
+
+<span class="comment">;; the operator + is overloaded at the beginning of the module (before any use of +) : it also concatenates strings</span>
+<span class="parenthesis">(</span><span class="symbol">overload-operator</span> <span class="symbol">+</span> <span class="symbol">string-append</span> <span class="parenthesis">(</span><span class="symbol">string?</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">define</span> <span class="parenthesis">(</span><span class="symbol">title</span> <span class="symbol">text</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">newline</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">displayln</span> <span class="symbol">text</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">(</span><span class="symbol">define</span> <span class="parenthesis">(</span><span class="symbol">show</span> <span class="symbol">label</span> <span class="symbol">value</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">display</span> <span class="constant">"  "</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">display</span> <span class="symbol">label</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">display</span> <span class="constant">" : "</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">displayln</span> <span class="symbol">value</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">displayln</span> <span class="constant">"A tour of Scheme+"</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"1. Infix expressions , with the precedence of the operators"</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{3 * 5 + 2}"</span> <span class="parenthesis">{</span><span class="constant">3</span> <span class="symbol">*</span> <span class="constant">5</span> <span class="symbol">+</span> <span class="constant">2</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{3 + 5 * 2}"</span> <span class="parenthesis">{</span><span class="constant">3</span> <span class="symbol">+</span> <span class="constant">5</span> <span class="symbol">*</span> <span class="constant">2</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{(3 + 1) * (2 * 3 - 1)}"</span> <span class="parenthesis">{</span><span class="parenthesis">(</span><span class="constant">3</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">)</span> <span class="symbol">*</span> <span class="parenthesis">(</span><span class="constant">2</span> <span class="symbol">*</span> <span class="constant">3</span> <span class="symbol">-</span> <span class="constant">1</span><span class="parenthesis">)</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{3 * (- 9 4) + 2} , a prefix expression inside an infix one"</span> <span class="parenthesis">{</span><span class="constant">3</span> <span class="symbol">*</span> <span class="parenthesis">(</span><span class="symbol">-</span> <span class="constant">9</span> <span class="constant">4</span><span class="parenthesis">)</span> <span class="symbol">+</span> <span class="constant">2</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">{</span><span class="symbol">x</span> <span class="symbol">⥆</span> <span class="constant">3</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{x ² + 2 * x + 1} with x = 3 , a superscript is an exponent"</span> <span class="parenthesis">{</span><span class="symbol">x</span> <span class="symbol">²</span> <span class="symbol">+</span> <span class="constant">2</span> <span class="symbol">*</span> <span class="symbol">x</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">define</span> <span class="symbol">n</span> <span class="constant">5</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{2 ⁿ⁻¹ + 1} with n = 5"</span> <span class="parenthesis">{</span><span class="constant">2</span> <span class="symbol">ⁿ⁻¹</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{(x &gt; 2) and (x &lt; 4)}"</span> <span class="parenthesis">{</span><span class="parenthesis">(</span><span class="symbol">x</span> <span class="symbol">&gt;</span> <span class="constant">2</span><span class="parenthesis">)</span> <span class="symbol">and</span> <span class="parenthesis">(</span><span class="symbol">x</span> <span class="symbol">&lt;</span> <span class="constant">4</span><span class="parenthesis">)</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"2. The infix if"</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{\"big\" if (x &gt; 10) else \"small\"}"</span> <span class="parenthesis">{</span><span class="constant">"big"</span> <span class="symbol">if</span> <span class="parenthesis">(</span><span class="symbol">x</span> <span class="symbol">&gt;</span> <span class="constant">10</span><span class="parenthesis">)</span> <span class="symbol">else</span> <span class="constant">"small"</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{(x ²) if (x &gt; 0) else 0}"</span> <span class="parenthesis">{</span><span class="parenthesis">(</span><span class="symbol">x</span> <span class="symbol">²</span><span class="parenthesis">)</span> <span class="symbol">if</span> <span class="parenthesis">(</span><span class="symbol">x</span> <span class="symbol">&gt;</span> <span class="constant">0</span><span class="parenthesis">)</span> <span class="symbol">else</span> <span class="constant">0</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"3. Definitions with ⥆ and assignments with ←"</span><span class="parenthesis">)</span>
+<span class="parenthesis">{</span><span class="symbol">s</span> <span class="symbol">⥆</span> <span class="constant">0</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">s</span> <span class="symbol">←</span> <span class="symbol">s</span> <span class="symbol">+</span> <span class="constant">3</span><span class="parenthesis">}</span>
+<span class="parenthesis">{</span><span class="symbol">s</span> <span class="symbol">←</span> <span class="symbol">s</span> <span class="symbol">*</span> <span class="constant">2</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{s ⥆ 0} {s ← s + 3} {s ← s * 2} , s"</span> <span class="symbol">s</span><span class="parenthesis">)</span>
+<span class="parenthesis">{</span><span class="symbol">a</span> <span class="symbol">⥆</span> <span class="symbol">b</span> <span class="symbol">⥆</span> <span class="constant">7</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{a ⥆ b ⥆ 7} , (list a b)"</span> <span class="parenthesis">(</span><span class="symbol">list</span> <span class="symbol">a</span> <span class="symbol">b</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"4. Procedures with return and return-rec"</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">(</span><span class="symbol">def</span> <span class="parenthesis">(</span><span class="symbol">first-negative</span> <span class="symbol">L</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">for-each</span> <span class="parenthesis">(</span><span class="symbol">λ</span> <span class="parenthesis">(</span><span class="symbol">x</span><span class="parenthesis">)</span> <span class="parenthesis">(</span><span class="symbol">when</span> <span class="parenthesis">{</span><span class="symbol">x</span> <span class="symbol">&lt;</span> <span class="constant">0</span><span class="parenthesis">}</span> <span class="parenthesis">(</span><span class="symbol">return</span> <span class="symbol">x</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span> <span class="symbol">L</span><span class="parenthesis">)</span>
+  <span class="constant">#f</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"(first-negative '(3 5 -2 7))"</span> <span class="parenthesis">(</span><span class="symbol">first-negative</span> <span class="constant">'</span><span class="parenthesis">(</span><span class="constant">3</span> <span class="constant">5</span> <span class="constant">-2</span> <span class="constant">7</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"(first-negative '(3 5 7))"</span> <span class="parenthesis">(</span><span class="symbol">first-negative</span> <span class="constant">'</span><span class="parenthesis">(</span><span class="constant">3</span> <span class="constant">5</span> <span class="constant">7</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">(</span><span class="symbol">def</span> <span class="parenthesis">(</span><span class="symbol">find-zero</span> <span class="symbol">L</span><span class="parenthesis">)</span> <span class="comment">;; return-rec returns from all the recursive calls at once</span>
+  <span class="parenthesis">(</span><span class="symbol">cond</span> <span class="parenthesis">(</span><span class="parenthesis">(</span><span class="symbol">null?</span> <span class="symbol">L</span><span class="parenthesis">)</span> <span class="constant">#f</span><span class="parenthesis">)</span>
+        <span class="parenthesis">(</span><span class="parenthesis">{</span><span class="parenthesis">(</span><span class="symbol">car</span> <span class="symbol">L</span><span class="parenthesis">)</span> <span class="symbol">=</span> <span class="constant">0</span><span class="parenthesis">}</span> <span class="parenthesis">(</span><span class="symbol">return-rec</span> <span class="constant">'</span><span class="symbol">found</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+        <span class="parenthesis">(</span><span class="symbol">else</span> <span class="parenthesis">(</span><span class="symbol">find-zero</span> <span class="parenthesis">(</span><span class="symbol">cdr</span> <span class="symbol">L</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"(find-zero '(4 3 0 2))"</span> <span class="parenthesis">(</span><span class="symbol">find-zero</span> <span class="constant">'</span><span class="parenthesis">(</span><span class="constant">4</span> <span class="constant">3</span> <span class="constant">0</span> <span class="constant">2</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">(</span><span class="symbol">define</span> <span class="symbol">sign</span> <span class="parenthesis">(</span><span class="symbol">lambda+</span> <span class="parenthesis">(</span><span class="symbol">x</span><span class="parenthesis">)</span>
+               <span class="parenthesis">(</span><span class="symbol">when</span> <span class="parenthesis">{</span><span class="symbol">x</span> <span class="symbol">&gt;</span> <span class="constant">0</span><span class="parenthesis">}</span> <span class="parenthesis">(</span><span class="symbol">return</span> <span class="constant">'</span><span class="symbol">positive</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+               <span class="parenthesis">(</span><span class="symbol">when</span> <span class="parenthesis">{</span><span class="symbol">x</span> <span class="symbol">&lt;</span> <span class="constant">0</span><span class="parenthesis">}</span> <span class="parenthesis">(</span><span class="symbol">return</span> <span class="constant">'</span><span class="symbol">negative</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+               <span class="constant">'</span><span class="symbol">zero</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"(map sign '(5 -5 0)) , with lambda+"</span> <span class="parenthesis">(</span><span class="symbol">map</span> <span class="symbol">sign</span> <span class="constant">'</span><span class="parenthesis">(</span><span class="constant">5</span> <span class="constant">-5</span> <span class="constant">0</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"5. The for of Scheme+ , with break and continue"</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">{</span><span class="symbol">sum</span> <span class="symbol">⥆</span> <span class="constant">0</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">for</span> <span class="parenthesis">(</span><span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">⥆</span> <span class="constant">1</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">≤</span> <span class="constant">10</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">←</span> <span class="symbol">i</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+  <span class="parenthesis">{</span><span class="symbol">sum</span> <span class="symbol">←</span> <span class="symbol">sum</span> <span class="symbol">+</span> <span class="symbol">i</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"the sum of the integers from 1 to 10"</span> <span class="symbol">sum</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">{</span><span class="symbol">sum</span> <span class="symbol">←</span> <span class="constant">0</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">for</span> <span class="parenthesis">(</span><span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">⥆</span> <span class="constant">1</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">≤</span> <span class="constant">100</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">←</span> <span class="symbol">i</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">when</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">²</span> <span class="symbol">&gt;</span> <span class="constant">50</span><span class="parenthesis">}</span> <span class="parenthesis">(</span><span class="symbol">break</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+  <span class="parenthesis">{</span><span class="symbol">sum</span> <span class="symbol">←</span> <span class="symbol">sum</span> <span class="symbol">+</span> <span class="symbol">i</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"the sum of the i while i ² ≤ 50 (break)"</span> <span class="symbol">sum</span><span class="parenthesis">)</span>
+
+<span class="parenthesis">{</span><span class="symbol">sum</span> <span class="symbol">←</span> <span class="constant">0</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">for</span> <span class="parenthesis">(</span><span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">⥆</span> <span class="constant">1</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">≤</span> <span class="constant">10</span><span class="parenthesis">}</span> <span class="parenthesis">{</span><span class="symbol">i</span> <span class="symbol">←</span> <span class="symbol">i</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+  <span class="parenthesis">(</span><span class="symbol">when</span> <span class="parenthesis">(</span><span class="symbol">even?</span> <span class="symbol">i</span><span class="parenthesis">)</span> <span class="parenthesis">(</span><span class="symbol">continue</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+  <span class="parenthesis">{</span><span class="symbol">sum</span> <span class="symbol">←</span> <span class="symbol">sum</span> <span class="symbol">+</span> <span class="symbol">i</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"the sum of the odd integers from 1 to 10 (continue)"</span> <span class="symbol">sum</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"6. Square brackets on vectors and strings"</span><span class="parenthesis">)</span>
+<span class="parenthesis">{</span><span class="symbol">v</span> <span class="symbol">⥆</span> <span class="parenthesis">(</span><span class="symbol">vector</span> <span class="constant">0</span> <span class="constant">10</span> <span class="constant">20</span> <span class="constant">30</span> <span class="constant">40</span> <span class="constant">50</span><span class="parenthesis">)</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"v"</span> <span class="symbol">v</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{v[2]}"</span> <span class="parenthesis">{</span><span class="symbol">v</span><span class="parenthesis">[</span><span class="constant">2</span><span class="parenthesis">]</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{v[-1]} , a negative index counts from the end"</span> <span class="parenthesis">{</span><span class="symbol">v</span><span class="parenthesis">[</span><span class="constant">-1</span><span class="parenthesis">]</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{v[1 : 4]} , a slice"</span> <span class="parenthesis">{</span><span class="symbol">v</span><span class="parenthesis">[</span><span class="constant">1</span> <span class="symbol">:</span> <span class="constant">4</span><span class="parenthesis">]</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{v[: 2]}"</span> <span class="parenthesis">{</span><span class="symbol">v</span><span class="parenthesis">[</span><span class="symbol">:</span> <span class="constant">2</span><span class="parenthesis">]</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{v[3 :]}"</span> <span class="parenthesis">{</span><span class="symbol">v</span><span class="parenthesis">[</span><span class="constant">3</span> <span class="symbol">:</span><span class="parenthesis">]</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">{</span><span class="symbol">v</span><span class="parenthesis">[</span><span class="constant">0</span><span class="parenthesis">]</span> <span class="symbol">←</span> <span class="symbol">v</span><span class="parenthesis">[</span><span class="constant">5</span><span class="parenthesis">]</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"after {v[0] ← v[5] + 1} , v"</span> <span class="symbol">v</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{\"elephant\"[2 : 5]}"</span> <span class="parenthesis">{</span><span class="constant">"elephant"</span><span class="parenthesis">[</span><span class="constant">2</span> <span class="symbol">:</span> <span class="constant">5</span><span class="parenthesis">]</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{\"hello\"[-1]}"</span> <span class="parenthesis">{</span><span class="constant">"hello"</span><span class="parenthesis">[</span><span class="constant">-1</span><span class="parenthesis">]</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"7. Mathematical operators"</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{3 ≤ 4 ≤ 5}"</span> <span class="parenthesis">{</span><span class="constant">3</span> <span class="symbol">≤</span> <span class="constant">4</span> <span class="symbol">≤</span> <span class="constant">5</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{7 ≥ 8}"</span> <span class="parenthesis">{</span><span class="constant">7</span> <span class="symbol">≥</span> <span class="constant">8</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{3 ≠ 4}"</span> <span class="parenthesis">{</span><span class="constant">3</span> <span class="symbol">≠</span> <span class="constant">4</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{2 · 3 + 1}"</span> <span class="parenthesis">{</span><span class="constant">2</span> <span class="symbol">·</span> <span class="constant">3</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{(√ 16) + 1}"</span> <span class="parenthesis">{</span><span class="parenthesis">(</span><span class="symbol">√</span> <span class="constant">16</span><span class="parenthesis">)</span> <span class="symbol">+</span> <span class="constant">1</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"(map √ '(1 4 9 16))"</span> <span class="parenthesis">(</span><span class="symbol">map</span> <span class="symbol">√</span> <span class="constant">'</span><span class="parenthesis">(</span><span class="constant">1</span> <span class="constant">4</span> <span class="constant">9</span> <span class="constant">16</span><span class="parenthesis">)</span><span class="parenthesis">)</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{12 ∣ 3} , bitwise or"</span> <span class="parenthesis">{</span><span class="constant">12</span> <span class="symbol">∣</span> <span class="constant">3</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{12 &amp; 10} , bitwise and"</span> <span class="parenthesis">{</span><span class="constant">12</span> <span class="symbol">&amp;</span> <span class="constant">10</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{1 &lt;&lt; 4} , shift"</span> <span class="parenthesis">{</span><span class="constant">1</span> <span class="symbol">&lt;&lt;</span> <span class="constant">4</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+
+
+<span class="parenthesis">(</span><span class="symbol">title</span> <span class="constant">"8. An overloaded operator"</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{\"Scheme\" + \"+\"} , + on strings"</span> <span class="parenthesis">{</span><span class="constant">"Scheme"</span> <span class="symbol">+</span> <span class="constant">"+"</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+<span class="parenthesis">(</span><span class="symbol">show</span> <span class="constant">"{2 + 3} , + on numbers"</span> <span class="parenthesis">{</span><span class="constant">2</span> <span class="symbol">+</span> <span class="constant">3</span><span class="parenthesis">}</span><span class="parenthesis">)</span>
+</pre>
+
+<script>
+  // the program writes with display and displayln : RacketScript sends each line to console.log
+  const output = document.getElementById("output");
+  const log = console.log;
+  console.log = (...args) => { output.textContent += args.join(" ") + "\n"; log(...args); };
+</script>
+<script type="module" src="js/modules/tour+.rkt.js"></script>
+
+</body>
+</html>
