@@ -55,6 +55,10 @@ A Scheme+ program can be compiled to JavaScript with [RacketScript](https://gith
 
 The type annotation and inference system to improve speed to top is now available, see version 18.0 below.
 
+**Changes of version 21.0:**
+
+A Scheme+ program can be compiled to JavaScript with [RacketScript](https://github.com/racketscript/racketscript) (`racks`), without changing its source; in Racket nothing changes (the same expansions, at the same speed). At the expansion Scheme+ knows that `racks` compiles (`racketscript-target.rkt`, or the environment variable `SCHEME_PLUS_RACKETSCRIPT=1`): `return`, `return-rec`, `break` and `continue` are made with `call/escape` (`escape.rkt`: `call/cc` in Racket, an exception in RacketScript, which has no continuations), and the procedures of SRFI 43, 69 and 25 used by the square brackets and the overloading, and `fixnum?`, come from `compat.rkt` (the SRFI themselves in Racket, the same names written with `racket/base` in RacketScript). Tests in `tests/racketscript` (`run.sh` compares the output of Racket and the output of Node.js). The limits are in the section "Scheme+ in JavaScript with RacketScript" of the documentation. `tests/run-tests.sh` runs the tests (`racket run-tests.rkt`; `racket -f run-tests.rkt` only declared the module).
+
 **Changes of version 20.3:**
 
 The module `for_next_step` is renamed `for-next-step` (`Scheme+/for-next-step`), the usual naming of the files. `make-array-2d` and `display-array-2d` (`Scheme+/array`) use the `for` of Racket instead of the deprecated `for-basic`. Tests (`examples/test-curly-infix+.rkt`): the datum comments `#;` at the top level of the file, and `#;#;` that comments two datums (with SRFI 105 version 17.3).

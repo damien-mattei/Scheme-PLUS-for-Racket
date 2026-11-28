@@ -2938,6 +2938,10 @@ drwxrwxr-x 3 mattei mattei 4096 sept. 21 17:42 ..
 
 @section[#:tag "racketscript"]{Scheme+ in JavaScript with RacketScript}
 
+@(define-runtime-path racketscript-logo "racketscript-logo.png")
+@centerline{@image[#:scale 0.5 racketscript-logo]}
+@centerline{@smaller{The logo of RacketScript: Copyright (c) 2016 Vishesh Yadav, @hyperlink["https://github.com/racketscript/racketscript/blob/master/COPYING.md"]{MIT License}.}}
+
 @hyperlink["https://github.com/racketscript/racketscript"]{RacketScript} compiles Racket programs to JavaScript, to run them with Node.js or in a web browser. It is installed as a package (@tt{raco pkg install racketscript}, it needs Node.js) and its compiler is the command @tt{racks}.
 
 A Scheme+ program is compiled as any Racket program: the Curly Infix reader and the macros of Scheme+ do their work at the expansion, in Racket, before RacketScript compiles the result:
