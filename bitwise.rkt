@@ -21,7 +21,10 @@
 
   (provide << >>
 	   & ∣ ^
-	   ~)
+	   ~) ; ∣ ^ ~ : macros that write bitwise-ior , bitwise-xor , bitwise-not
+
+  (require Scheme+/ascii-alias) ;; the Unicode names are macros that write the ASCII names (portability)
+
 
 
 (define (<< x n)
@@ -31,10 +34,14 @@
   (arithmetic-shift x (- n)))
 
 (define & bitwise-and)
-(define ∣ bitwise-ior) ;; this is U+2223  because vertical line is reserved in Racket
-(define ^ bitwise-xor)
+#;(define ∣ bitwise-ior) ;; this is U+2223  because vertical line is reserved in Racket
+#;(define ^ bitwise-xor)
 
-(define ~ bitwise-not) 
+#;(define ~ bitwise-not) 
+
+(define-ascii-alias ∣ bitwise-ior) ;; this is U+2223  because vertical line is reserved in Racket
+(define-ascii-alias ^ bitwise-xor) ; ^ and ~ are ASCII , but RacketScript gives them the same name as ∣
+(define-ascii-alias ~ bitwise-not)
 
 ) ; end library
 

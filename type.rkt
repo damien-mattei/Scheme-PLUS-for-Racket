@@ -32,39 +32,42 @@
 		 domain-type-base)
 
 	(require Scheme+/operators
-		 (for-syntax racket/base))
+		 (for-syntax racket/base)
+		 Scheme+/type-predicates) ; the names of the types (ℕ ℤ ℝ ...) and their predicates , exported again here
 
 	;; reserved names of Scheme+ for the types : ℕ and ℤ are fixnum? (with the negative ones , bounded : not the sets of
 	;; mathematics) , ℝ is flonum? ; as values for the predicates of the overloads chosen at run time ,
 	;; (overload-operator + (vec?) add-vec (vec? ℝ)) ; the annotation reads them as fixnum? and flonum? (annot+.rkt)
 	;; a natural number that is a fixnum : the type ℕ (an index of a vector or a string , without the negative indexes)
-	(define (natural-fixnum? x)
+	;; moved to type-predicates.rkt , as the other predicates and the names of the types below
+	#;(define (natural-fixnum? x)
 	  (and (fixnum? x) (>= x 0)))
 
 	;; a float that is not negative : the type ℝ⁺ , as Nonnegative-Flonum of Typed Racket it contains -0.0 and +nan.0
 	;; ((flsqrt -1.0) is +nan.0) ; sqrt , log , expt of a ℝ⁺ are floats (flsqrt , fllog , flexpt) , not complex numbers
-	(define (nonnegative-flonum? x)
+	#;(define (nonnegative-flonum? x)
 	  (and (flonum? x) (not (< x 0.0))))
 
 	#;(define ℕ fixnum?)
-	(define ℕ natural-fixnum?)
+	#;(define ℕ natural-fixnum?)
 
 	;; a fixnum that is not zero : the type ℤ* , a float to the power of a ℤ* is a float ((expt 2.0 0) is the exact 1)
-	(define (nonzero-fixnum? x)
+	#;(define (nonzero-fixnum? x)
 	  (and (fixnum? x) (not (= x 0))))
 
 	;; a fixnum strictly positive : the type ℕ* , it is a ℕ and a ℤ*
-	(define (positive-fixnum? x)
+	#;(define (positive-fixnum? x)
 	  (and (fixnum? x) (> x 0)))
 
-	(define ℤ* nonzero-fixnum?)
-	(define ℕ* positive-fixnum?)
-	(define ℤ fixnum?)
-	(define ℝ flonum?)
-	(define ℝ⁺ nonnegative-flonum?)
+	#;(define ℤ* nonzero-fixnum?)
+	#;(define ℕ* positive-fixnum?)
+	#;(define ℤ fixnum?)
+	#;(define ℝ flonum?)
+	#;(define ℝ⁺ nonnegative-flonum?)
 	;; only defined for now , not used by the annotation
-	(define ℚ rational?)
-	(define ℂ complex?)
+	#;(define ℚ rational?)
+	#;(define ℂ complex?)
+
 
 	;; the names of the types fixnum? and flonum? (for the annotation , annot+.rkt , which works on symbols)
 	#;(define (fixnum-type-name? s)

@@ -19,13 +19,23 @@
 (module disjunction racket/base
 
 
-	(provide ∣∣ )  ; this symbol is probably composed by other than | which is a reserved char in Racket, do not trust the apparence !
+	(provide ∣∣ disjunction) ; ∣∣ : a macro that writes disjunction  ; this symbol is probably composed by other than | which is a reserved char in Racket, do not trust the apparence !
 
-	(define (∣∣ f . r) ; there exist many vertical pipe in the charset !
+	(require Scheme+/ascii-alias) ;; the Unicode names are macros that write the ASCII names (portability)
+
+	#;(define (∣∣ f . r) ; there exist many vertical pipe in the charset !
 	     
 	   (cond ((null? r) f)
 		 (f #t)
 		 (else
 		  (apply ∣∣ r))))
+
+	(define (disjunction f . r)
+	   (cond ((null? r) f)
+		 (f #t)
+		 (else
+		  (apply disjunction r))))
+
+	(define-ascii-alias ∣∣ disjunction) ; there exist many vertical pipe in the charset !
 
 ) ;  end library

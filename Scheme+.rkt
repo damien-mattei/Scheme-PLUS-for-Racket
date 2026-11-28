@@ -119,8 +119,10 @@
    ;; functions
    √
    ∛
+   cube-root ; the ASCII name of ∛
    && ; procedure and
    ∣∣ ; procedure or
+   disjunction ; the ASCII name of ∣∣
    int
 
    ;; postfix operators
