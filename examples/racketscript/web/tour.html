@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tour of Scheme+</title>
+<style>
+  body { font-family: sans-serif; max-width: 60em; margin: 2em auto; padding: 0 1em; color: #222; background: #fff; }
+  pre { background: #f6f6f6; padding: 1em; overflow-x: auto; line-height: 1.4; }
+  pre.source { background: #fcfcfc; border: 1px solid #ddd; padding: 1em; overflow-x: auto; line-height: 1.4; font-size: 0.9em; }
+  h2.source-title { font-family: monospace; font-size: 1.05em; margin-top: 2em; }
+  /* the colors of DrRacket */
+  .comment { color: #c2741f; } .constant { color: #228b22; } .parenthesis { color: #84603d; }
+  .symbol { color: #262680; } .other { color: #777; }
+</style>
+</head>
+<body>
+
+<h1>A tour of Scheme+</h1>
+
+<p>The output of <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racketscript/tour%2B.rkt">tour+.rkt</a>,
+a Scheme+ program compiled to JavaScript by RacketScript and run by your browser.
+The same program gives the same output in Racket and in DrRacket. <a href="index.html">Back</a></p>
+
+<pre id="output"></pre>
+
+<!-- source tour+.rkt -->
+
+<script>
+  // the program writes with display and displayln : RacketScript sends each line to console.log
+  const output = document.getElementById("output");
+  const log = console.log;
+  console.log = (...args) => { output.textContent += args.join(" ") + "\n"; log(...args); };
+</script>
+<script type="module" src="js/modules/tour+.rkt.js"></script>
+
+</body>
+</html>

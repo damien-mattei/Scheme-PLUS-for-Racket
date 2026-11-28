@@ -2955,6 +2955,8 @@ The source file does not change: at the expansion Scheme+ knows that @tt{racks} 
 
 What works with RacketScript: the infix expressions with the precedence of the operators, the superscripts, the infix @racket[if], the definitions and the assignments with @racket[⥆] and @racket[←], @racket[def] and @racket[lambda+] with @racket[return] and @racket[return-rec], the @racket[for] of Scheme+ with @racket[break] and @racket[continue], the square brackets on vectors and strings (negative indexes and slices included) and the assignment of a square bracket, the overloading of the operators. The tests are in the directory @tt{tests/racketscript} of the source code (@tt{run.sh} compares the output of Racket and the output of Node.js for each test).
 
+Examples running in a web browser, with their source code: @hyperlink["https://damien-mattei.github.io/Scheme-PLUS-for-Racket/racketscript/index.html"]{Scheme+ in JavaScript with RacketScript} (a tour of Scheme+ and the Mandelbrot set). Their sources are in the directory @tt{examples/racketscript} of the source code: they run in DrRacket too (except the drawings in a canvas), and @tt{build.sh} builds the web site.
+
 The differences and the limits:
 @itemlist[
   @item{@racket[return], @racket[return-rec], @racket[break] and @racket[continue] are made with an exception in RacketScript, which has no continuations: a @racket[with-handlers] whose predicate accepts any raised value (for example @racket[(λ (e) #t)]) written between a @racket[return] and its procedure catches the @racket[return]; a handler on @racket[exn?] or @racket[exn:fail?] does not.}

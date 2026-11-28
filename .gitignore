@@ -12,3 +12,6 @@
 
 *compiled*
 
+
+# the web site of the RacketScript examples , built by examples/racketscript/build.sh
+examples/racketscript/site/
