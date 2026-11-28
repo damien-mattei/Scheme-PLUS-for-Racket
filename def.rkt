@@ -30,6 +30,7 @@
 		 ;;Scheme+/def-nfx ; bring the new 'define
 		 Scheme+/nfx
 		 Scheme+/return
+		 Scheme+/escape ;; call/escape : call/cc , or an exception for RacketScript
 		 racket/stxparam
 		 (for-syntax racket/base))
 	  
@@ -111,7 +112,7 @@
 	((_ (<name> . <formals>) <body> <body>* ...)
 	 (not (uses-symbol? 'return-rec (syntax->datum #'(<body> <body>* ...))))
 	 #'(define (<name> . <formals>)
-	     (call/cc
+	     (#;call/cc call/escape
 	      (lambda (ret-id)
 		(syntax-parameterize
 		 ([return (syntax-rules ()
@@ -127,7 +128,7 @@
 
 	 #'(define (<name> . <formals>)
 
-	     (call/cc
+	     (#;call/cc call/escape
 
 	      (lambda (ret-rec-id)
 		;; In the body we adjust the 'return-rec' keyword so that calls
@@ -141,7 +142,7 @@
 
 		 (apply (letrec ((<name> (lambda <formals>
 
-					   (call/cc
+					   (#;call/cc call/escape
 
 					    (lambda (ret-id)
 					      ;; In the body we adjust the 'return' keyword so that calls

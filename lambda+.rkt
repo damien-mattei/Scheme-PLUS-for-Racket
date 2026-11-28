@@ -6,6 +6,7 @@
 	(provide lambda+)
 
 	(require Scheme+/return
+		 Scheme+/escape ;; call/escape : call/cc , or an exception for RacketScript
 		 racket/stxparam
 		 (for-syntax racket/base))
 
@@ -42,7 +43,7 @@
 	      ((_ <formals> <body> <body>* ...)
 
 	       #'(lambda <formals>
-		   (call/cc
+		   (#;call/cc call/escape
 		    (lambda (ret-id)
 		      ;; In the body we adjust the 'return' keyword so that calls
 		      ;; to 'return' are replaced with calls to the escape

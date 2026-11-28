@@ -32,6 +32,7 @@
 	   (for-syntax racket/base)
 	   ;;(for-syntax r6rs/private/base-for-syntax) ; unless :  racket-8.14/share/pkgs/errortrace-lib/errortrace/stacktrace.rkt:709:4: identifier-syntax: undefined; cannot reference an identifier before its definition
 	   Scheme+/increment
+	   Scheme+/escape ;; call/escape : call/cc , or an exception for RacketScript
 	   (only-in racket/stxparam define-syntax-parameter syntax-parameterize))
 
 
@@ -595,7 +596,7 @@
                      (CONTINUE (datum->syntax stx 'continue)))
 	 
 	 (with-syntax ((BODY (if (uses-symbol? 'continue (syntax->datum #'(body ...)))
-				 #'(call/cc
+				 #'(#;call/cc call/escape
 				    (lambda (next)
 				      (let ((CONTINUE next))
 					(let () ;; allow definitions
@@ -604,7 +605,7 @@
 				     body ...))))
 	   
 	   (if (uses-symbol? 'break (syntax->datum #'(init test incrmt body ...)))
-	       #'(call/cc
+	       #'(#;call/cc call/escape
 		  (lambda (escape)
 		    (let ((BREAK escape))
 		      init

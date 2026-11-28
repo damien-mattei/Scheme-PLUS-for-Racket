@@ -27,6 +27,7 @@
 	
 	(require srfi/31 ;; for 'rec in def*
 		 Scheme+/return
+		 Scheme+/escape ;; call/escape : call/cc , or an exception for RacketScript
 		 racket/stxparam
 		 (for-syntax racket/base))
 	  
@@ -92,7 +93,7 @@
 
 	 #'(define (<name> . <formals>)
 
-	     (call/cc
+	     (#;call/cc call/escape
 
 	      (lambda (ret-rec-id)
 		;; In the body we adjust the 'return-rec' keyword so that calls
@@ -106,7 +107,7 @@
 
 		 (apply (letrec ((<name> (lambda <formals>
 
-					   (call/cc
+					   (#;call/cc call/escape
 
 					    (lambda (ret-id)
 					      ;; In the body we adjust the 'return' keyword so that calls

@@ -32,6 +32,7 @@
 	   ⇜ ⇝)
 
 
+  (require Scheme+/compat) ;; the procedures of the SRFI 43 , 69 , 25 and fixnum? (or of racket/base for RacketScript)
   (require (for-syntax (only-in Scheme+/operators ; the heads written by the type annotation for the indexes typed ℕ or ℤ
                                 BRACKET-APPLY-TYPED-INDEX-op?
                                 BRACKET-APPLY-VECTOR-NATURAL-op?
@@ -47,9 +48,9 @@
 	   (only-in srfi/1 first second third fourth fifth)
 	   ;;(only (srfi :13) string-set! string-copy!)
 	   
-	   srfi/25 ;; Multi-dimensional Array Primitives
+	   #;srfi/25 ;; Multi-dimensional Array Primitives
 	   ;;(only (srfi :43) vector-copy vector-copy!)
-	   srfi/69 ; hash table
+	   #;srfi/69 ; hash table
 
 	   ; flomat removed : sci requires libgfortran (BLAS , LAPACK) , (require Scheme+) failed without it ; use overload-square-brackets
 	   #;(rename-in flomat

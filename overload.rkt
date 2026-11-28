@@ -78,7 +78,8 @@
 	 
 	 )
 
-(require srfi/69 ;; Basic hash tables
+(require Scheme+/compat) ;; the procedures of the SRFI 43 , 69 , 25 and fixnum? (or of racket/base for RacketScript)
+(require #;srfi/69 ;; Basic hash tables
 	 Scheme+/condx
          (only-in srfi/1 first second)
          Scheme+/def-function

@@ -37,19 +37,20 @@
 	   $bracket-apply-string-integer$
 	   )
 
+  (require Scheme+/compat) ;; the procedures of the SRFI 43 , 69 , 25 and fixnum? (or of racket/base for RacketScript)
   (require
 
    (for-syntax racket/base)
-   srfi/43 ; vector-copy
+   #;srfi/43 ; vector-copy
 
    ;;(for (rnrs base (6)) expand) ; import at expand phase (not run phase)
    ;;(for (rnrs syntax-case (6)) expand)
    (only-in srfi/1 first second third fourth fifth)
    ;; (only (rnrs control (6)) when)
    ;; (only (srfi :13) string-set!)
-   srfi/25 ; array
+   #;srfi/25 ; array
    ;;(only (srfi :43) vector-copy)
-   srfi/69 ; hash table
+   #;srfi/69 ; hash table
 
    ; flomat removed : sci requires libgfortran (BLAS , LAPACK) , (require Scheme+) failed without it ; use overload-square-brackets
    #;(rename-in flomat

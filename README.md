@@ -49,6 +49,10 @@ Another method is to use the [Makefile](https://github.com/damien-mattei/Scheme-
 
 <br>
 
+A Scheme+ program can be compiled to JavaScript with [RacketScript](https://github.com/racketscript/racketscript) (`racks --scheme-numbers -d js program+.rkt` then `node js/modules/program+.rkt.js`), without changing its source: Scheme+ knows at the expansion that `racks` compiles. In Racket nothing changes. The square brackets on the hash tables of SRFI 69 and on the arrays of SRFI 25 are not available, the numbers are the ones of RacketScript, and the type annotation must not be used: see the section "Scheme+ in JavaScript with RacketScript" of the documentation. Tests in `tests/racketscript`.
+
+<br>
+
 The type annotation and inference system to improve speed to top is now available, see version 18.0 below.
 
 **Changes of version 20.3:**

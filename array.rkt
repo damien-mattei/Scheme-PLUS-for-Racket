@@ -46,7 +46,8 @@
 
 
 	
-	(require srfi/25
+	(require Scheme+/compat) ;; the procedures of the SRFI 43 , 69 , 25 and fixnum? (or of racket/base for RacketScript)
+	(require #;srfi/25
 		 (only-in racket/base [for for-racket]) ;; backup original Racket 'for'
 		 Scheme+/for-next-step) ;; with some scheme (guile) must be before use in array (see guile code for explaination)
 
