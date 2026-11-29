@@ -108,6 +108,7 @@
    ≤ ≥
    **
    %
+   modulo ; the one of Racket (in RacketScript , which has none , written with remainder : see compat.rkt)
    << >>
    &
    ∣ ; warning: this pipe could be a special character (different from keyboard stroke)
@@ -309,6 +310,7 @@
    Scheme+/exponentiation
    Scheme+/bitwise
    Scheme+/modulo
+   (only-in Scheme+/compat modulo) ; exported : modulo for RacketScript too
    Scheme+/multiply
    Scheme+/little-greater-or-equal
    Scheme+/conjunction

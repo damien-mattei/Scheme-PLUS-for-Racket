@@ -17,19 +17,22 @@
 
 
 
-;; The procedures of SRFI 43 , 69 and 25 , and fixnum? , used by the square brackets , the assignment and the
-;; overloading of Scheme+ (bracket-apply.rkt , assignment.rkt , array.rkt , overload.rkt).
+;; The procedures of SRFI 43 , 69 and 25 , fixnum? and modulo , used by the square brackets , the assignment , the
+;; overloading and % of Scheme+ (bracket-apply.rkt , assignment.rkt , array.rkt , overload.rkt , modulo.rkt).
 ;;
-;; Racket : each name is the procedure of the SRFI itself (or fixnum? of racket/base) : nothing changes.
+;; Racket : each name is the procedure of the SRFI itself (or fixnum? and modulo of racket/base) : nothing changes.
 ;;
 ;; RacketScript (racks , see racketscript-target.rkt) : these SRFI do not work with RacketScript (SRFI 43 requires
 ;; racket/contract , SRFI 69 uses modulo , missing in RacketScript , SRFI 25 overflows the stack of node) and fixnum?
-;; is missing in RacketScript , so the same names are defined with racket/base :
+;; and modulo are missing in RacketScript , so the same names are defined with racket/base :
 ;;   - vector-copy : with vector-copy! ;
 ;;   - the hash tables of SRFI 69 (used by overload.rkt for its own tables) : the hash tables of Racket ;
 ;;     hash-table? is #f : the square brackets on the hash tables of SRFI 69 are not available ;
 ;;   - array? is #f : the square brackets on the arrays of SRFI 25 are not available ;
-;;   - fixnum? : an exact integer in the range of the fixnums of Racket CS (61 bits).
+;;   - fixnum? : an exact integer in the range of the fixnums of Racket CS (61 bits) ;
+;;   - modulo : with remainder (the remainder has the sign of the dividend , the modulo the sign of the divisor :
+;;     when the two signs differ and the remainder is not 0 , the modulo is the remainder plus the divisor ;
+;;     17 = (-3) · (-5) + 2 : (remainder 17 -5) is 2 , 17 = (-4) · (-5) + (-3) : (modulo 17 -5) is 2 + (-5) = -3).
 ;;
 ;; The names are always defined here , in both cases : only the bodies change. racks takes the module that defines a
 ;; name from the files compiled by Racket (also for the names written by the macros of Scheme+ in the modules of the
@@ -43,10 +46,11 @@
   (provide vector-copy
 	   make-hash-table hash-table? hash-table-ref hash-table-set! hash-table-exists? hash-table->alist
 	   array? array-ref array-set!
-	   fixnum?)
+	   fixnum?
+	   modulo)
 
   (require Scheme+/racketscript-target
-	   (prefix-in racket: (only-in racket/base fixnum?)))
+	   (prefix-in racket: (only-in racket/base fixnum? modulo)))
 
   (if-racketscript
    (begin) ; RacketScript : no SRFI
@@ -123,5 +127,15 @@
      (λ (x) (and (exact-integer? x)
 		 (<= -1152921504606846976 x 1152921504606846975)))
      racket:fixnum?))
+
+  (define modulo
+    (if-racketscript
+     (λ (dividend divisor)
+       (let ((r (remainder dividend divisor)))
+         (if (or (zero? r)
+                 (eq? (negative? r) (negative? divisor))) ; the same sign
+             r
+             (+ r divisor))))
+     racket:modulo))
 
   ) ; end module
