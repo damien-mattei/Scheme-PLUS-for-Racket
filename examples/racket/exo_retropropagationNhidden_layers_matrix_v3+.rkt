@@ -14,11 +14,38 @@
 ; MacOS users : use MacVim to show ALL the characters of this file (not Emacs, not Aquamacs)
 ;; jeu de couleurs: Torte ou Koehler / Peachpuff ou Retrobox la nuit
 
-;; use in GUI 
-;; use in command line:
-;; (base) mattei@pc-mattei:~/Dropbox/git/AI_Deep_Learning$ racket
-;; Welcome to Racket v8.6 [cs].
-;; > (require "exo_retropropagationNhidden_layers_matrix_v3+.rkt")
+;; The matrices are the flomat of the package sci (raco pkg install sci) , through the library matrix+.rkt of this
+;; directory.
+;;
+;; How to run it , in the directory examples/racket/ of Scheme+ for Racket :
+;;
+;; - in command line :
+;;     racket exo_retropropagationNhidden_layers_matrix_v3+.rkt
+;;   reads the program with the reader SRFI-105 , compiles it and runs it ; the annotated code is displayed first , by
+;;   the reader
+;;
+;; - compiled once , then run (to time it : no reading nor compiling at each run) :
+;;     raco make exo_retropropagationNhidden_layers_matrix_v3+.rkt
+;;     racket exo_retropropagationNhidden_layers_matrix_v3+.rkt
+;;   the compiled code is in compiled/ ; raco make compiles again when this file or matrix+.rkt change
+;;
+;; - in the REPL of Racket :
+;;     racket
+;;     > (require "exo_retropropagationNhidden_layers_matrix_v3+.rkt")
+;;   after the run the definitions stay available (provide (all-defined-out)) : the networks r1 (NOT) , r2 (XOR) ,
+;;   r5 (Harmonic Oscillator) , r3 (SINE) , r4 (SINE on a greater interval) , the data of the plots Lplot-HO ,
+;;   Lplot-DL-main-HO , Lplot-sin , Lplot-DL-main ...
+;;
+;; - the converted program : make (converts the Scheme+ files of this directory in parsed_files_directory/ with
+;;   curly-infix2prefix4racket.rkt of SRFI-105 for Racket) , then :
+;;     cd parsed_files_directory
+;;     racket exo_retropropagationNhidden_layers_matrix_v3+.rkt
+;;
+;; - in DrRacket (GUI) : the plots are drawn. In command line plot only returns an object , displayed as
+;;   (object:2d-plot-snip% ...) and not drawn ; in the REPL the data of the plots can be drawn after the run in a
+;;   file :
+;;     > (require plot)
+;;     > (plot-file (list (points Lplot-HO) (points Lplot-DL-main-HO #:color "red")) "ho.png")
 
 
 (module exo_retropropagationNhidden_layers_matrix_v3 racket
@@ -159,8 +186,10 @@ ANNOTATION-ON
     
     ; les entrées concrètes seront fournies avec la méthode accepte
     ;; (field (z (vector-ec (: i (vector-length nc)) (make-vector {nc[i]} 0))))
-    (field (z (vector-ec (:vector lg nc)
+    #;(field (z (vector-ec (:vector lg nc)
                          (make-vector lg 0))))
+    (field (z (vector-ec (:vector lg nc)
+                         (make-vector lg 0.0)))) ; reals , as declared by (type #(#(ℝ)) z)
     ;; (field (z (for/vector ([lg nc])
     ;; 		       (make-vector lg 0))))
 
@@ -170,8 +199,10 @@ ANNOTATION-ON
     (type ℝ {z̃[][]})
   
     ; z̃[0] is not used as z[0] is x, the initial data
-    (field (z̃ (vector-ec (:vector lg nc)
+    #;(field (z̃ (vector-ec (:vector lg nc)
                          (make-vector lg 0))))
+    (field (z̃ (vector-ec (:vector lg nc)
+                         (make-vector lg 0.0)))) ; reals , as declared by (type ℝ {z̃[][]})
 
     (display "z̃=") (display z̃) (newline)
 

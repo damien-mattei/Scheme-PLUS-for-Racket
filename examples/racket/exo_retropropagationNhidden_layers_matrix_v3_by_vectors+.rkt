@@ -13,27 +13,37 @@
 ; use MacVim to show ALL the characters of this file (not Emacs, not Aquamacs)
 					; jeu de couleurs: Torte ou Koehler
 					
-; modify it to be recompiled by Racket ? 1 2
+; modify it to be recompiled by Racket ? or remove compiled/ or .zo files
 
 
-;; use in GUI 
-;; use in command line (3x faster than in GUI) :
-;; (base) mattei@pc-mattei:~/Dropbox/git/AI_Deep_Learning$ racket
-;; Welcome to Racket v8.6 [cs].
-;; > (require "exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt")
-
-;; or :
-
-;; /Applications/Racket\ v8.12/bin/racket curly-infix2prefix4racket.rkt  ../../../../AI_Deep_Learning/exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt > ../../../../AI_Deep_Learning/exo_retropropagationNhidden_layers_matrix_v3_by_vectors.rkt
-
-;; /Applications/Racket\ v8.12/bin/racket curly-infix2prefix4racket.rkt  ../../../../AI_Deep_Learning/matrix-by-vectors+.rkt > ../../../../AI_Deep_Learning/matrix-by-vectors.rkt
-
-;; and you need to modify the code to load the parsed included module files (no + in name: example: matrix-by-vectors.rkt)
-
-;; or : make
-
-;; (require "exo_retropropagationNhidden_layers_matrix_v3_by_vectors.rkt")
-
+;; How to run it , in the directory examples/racket/ of Scheme+ for Racket :
+;;
+;; - in command line :
+;;     racket exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt
+;;   reads the program with the reader SRFI-110 (in curly infix mode) , compiles it and runs it ; the annotated code is
+;;   displayed first , by the reader
+;;
+;; - compiled once , then run (to time it : no reading nor compiling at each run) :
+;;     raco make exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt
+;;     racket exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt
+;;   the compiled code is in compiled/ ; raco make compiles again when this file or matrix-by-vectors+.rkt change
+;;
+;; - in the REPL of Racket :
+;;     racket
+;;     > (require "exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt")
+;;   after the run the definitions stay available (provide (all-defined-out)) : the networks r1 (NOT) , r2 (XOR) ,
+;;   r5 (Harmonic Oscillator) , r3 (SINE) , the data of the plots Lplot-HO , Lplot-DL-main-HO ...
+;;
+;; - the converted program : make (converts the Scheme+ files of this directory in parsed_files_directory/ with
+;;   curly-infix2prefix4racket.rkt of SRFI-105 for Racket) , then :
+;;     cd parsed_files_directory
+;;     racket exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt
+;;
+;; - in DrRacket (GUI) : the plots are drawn. In command line it is about 3 times faster , but plot only returns an
+;;   object , displayed as (object:2d-plot-snip% ...) and not drawn ; in the REPL the data of the plots can be drawn
+;;   after the run in a file :
+;;     > (require plot)
+;;     > (plot-file (list (points Lplot-HO) (points Lplot-DL-main-HO #:color "red")) "ho.png")
 
 
 
@@ -165,7 +175,9 @@ ANNOTATION-ON
 	 ;; (field (z (vector-ec (s42: i (vector-length nc)) (make-vector {nc[i]} 0))))
 	 ;;(field (z (vector-ec (s42:vector lg nc)
 	 ;;		      (make-vector lg 0))))
-	 (field (z (vector-map (lambda (lg) (make-vector lg 0))
+	 #;(field (z (vector-map (lambda (lg) (make-vector lg 0))
+			       nc)))
+	 (field (z (vector-map (lambda (lg) (make-vector lg 0.0)) ; reals , as declared by (type ℝ {z[][]})
 			       nc)))
 
 	 ;; (field (z (for/vector ([lg nc])
@@ -180,7 +192,9 @@ ANNOTATION-ON
 	 ; z̃[0] is not used as z[0] is x, the initial data
 	 ;;(field (z̃ (vector-ec (s42:vector lg nc)
 		;;	      (make-vector lg 0))))
-	 (field (z̃ (vector-map (lambda (lg) (make-vector lg 0))
+	 #;(field (z̃ (vector-map (lambda (lg) (make-vector lg 0))
+			       nc)))
+	 (field (z̃ (vector-map (lambda (lg) (make-vector lg 0.0)) ; reals , as declared by (type ℝ {z̃[][]})
 			       nc)))
 
 
