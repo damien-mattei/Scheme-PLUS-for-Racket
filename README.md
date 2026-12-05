@@ -516,7 +516,7 @@ target="_blank" moz-do-not-send="true">Github issues system</a>.<br>
 </p>
     <h2>5.<u>Installation:</u></h2>
 	<p><br>
-You also need the <a href="https://github.com/damien-mattei/SRFI-105-for-Racket">SRFI-105 Curly Infix language for Racket
+You also need the <a href="https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-105">SRFI-105 Curly Infix language for Racket
 and its REPL (Read Eval Print Loop) that will allow you to use infix
 notation and Scheme+</a>.<br>
 <br>
