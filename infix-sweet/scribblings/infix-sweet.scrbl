@@ -19,7 +19,7 @@ This reader package provides the reader/parser of SRFI 110 for DrRacket: the cur
 
 Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/infix-sweet"]
 
-Package: @url["https://pkgs.racket-lang.org/package/infix-sweet"]
+Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection infix-sweet)
 }
 
 

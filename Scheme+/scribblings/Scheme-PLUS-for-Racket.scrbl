@@ -109,7 +109,7 @@ curly-infix is an alias more friendly to read and say than the enigmatic "SRFI-1
 
 Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/curly-infix"]
 
-Package: @url["https://pkgs.racket-lang.org/package/curly-infix"]
+Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection curly-infix)
 
 }
 
@@ -131,7 +131,7 @@ infix-sweet is an alias of SRFI-110, as curly-infix is an alias of SRFI-105: @li
 
 Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/infix-sweet"]
 
-Package: @url["https://pkgs.racket-lang.org/package/infix-sweet"]
+Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection infix-sweet)
 
 }
 
