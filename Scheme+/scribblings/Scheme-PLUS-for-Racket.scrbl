@@ -77,7 +77,7 @@ Scheme+ is available for different Scheme implementations: Racket, Guile, Kawa..
 @(define-runtime-path scheme-cli "scheme-cli.png")
 @centerline{@image[#:scale 0.7 scheme-cli]}
 
-Scheme+ is used with a Curly Infix reader, provided by the following packages:
+Scheme+ is used with a Curly Infix reader. The package Scheme-PLUS-for-Racket contains Scheme+ and its readers , installed together:
 
 
 
@@ -92,23 +92,19 @@ Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]
 
 
 @defmodule[SRFI-105 #:reader #:no-declare #:link-target? #f]{
-This reader package provides the SRFI-105 Curly Infix reader/parser used with Scheme+.
+This reader provides the SRFI-105 Curly Infix reader/parser used with Scheme+.
 
 @hyperlink["https://srfi.schemers.org/srfi-105/srfi-105.html"]{Scheme Request For Implementations 105}
 
 }
-
-Optional but recommended:
 
 @defmodule[curly-infix #:reader #:no-declare #:link-target? #f]{
 curly-infix is an alias more friendly to read and say than the enigmatic "SRFI-105" (that sounds like R2-D2).
 
 }
 
-Not required:
-
 @defmodule[SRFI-110 #:reader #:no-declare #:link-target? #f]{
-This other reader package provides also the Curly Infix reader/parser as it is also part of SRFI-110 specifications and implementation.
+This other reader provides also the Curly Infix reader/parser , as it is also part of SRFI-110 specifications and implementation , with the neoteric and sweet expressions (see @secref["sweet-expressions"]).
 
 @hyperlink["https://srfi.schemers.org/srfi-110/srfi-110.html"]{Scheme Request For Implementations 110}
 

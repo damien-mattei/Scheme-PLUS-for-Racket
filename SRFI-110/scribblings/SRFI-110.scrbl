@@ -15,7 +15,7 @@ Use:
 or:
 
 @defmodule[SRFI-110 #:reader]{
-This reader package provides the SRFI-110 Curly Infix,Neoteric and Sweet expressions reader/parser.
+This reader provides the SRFI-110 Curly Infix,Neoteric and Sweet expressions reader/parser.
 }
 
 

@@ -15,7 +15,7 @@ Use:
 or:
 
 @defmodule[curly-infix #:reader]{
-This reader package provides the curly-infix reader/parser for DrRacket.
+This reader provides the curly-infix reader/parser for DrRacket.
 }
 
 

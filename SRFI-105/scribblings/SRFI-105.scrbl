@@ -15,7 +15,7 @@ Use:
 or:
 
 @defmodule[SRFI-105 #:reader]{
-This reader package provides the SRFI-105 Curly Infix reader/parser.
+This reader provides the SRFI-105 Curly Infix reader/parser.
 }
 
 

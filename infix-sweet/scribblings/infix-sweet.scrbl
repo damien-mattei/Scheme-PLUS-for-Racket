@@ -15,7 +15,7 @@ Use:
 or:
 
 @defmodule[infix-sweet #:reader]{
-This reader package provides the reader/parser of SRFI 110 for DrRacket: the curly infix expressions of SRFI 105, and the neoteric and sweet expressions of SRFI 110.
+This reader provides the reader/parser of SRFI 110 for DrRacket: the curly infix expressions of SRFI 105, and the neoteric and sweet expressions of SRFI 110.
 }
 
 
