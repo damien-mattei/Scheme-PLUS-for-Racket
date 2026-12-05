@@ -1186,19 +1186,19 @@
 
 ;; FR : ce dispatcher runtime implémente le MÊME algorithme (recherche directe puis division associative gauche
 ;;      récursive) que operator-associativity-recursion / operator-associativity-recursion-and-get-return-type-of-procedure
-;;      dans SRFI-105-for-Racket/bootstrapping/annot+.rkt, mais sur des valeurs réelles (prédicats Racket) au lieu
+;;      dans SRFI-105/bootstrapping/annot+.rkt, mais sur des valeurs réelles (prédicats Racket) au lieu
 ;;      de types/symboles inférés statiquement : c'est la procédure réellement appelée quand annot+.rkt n'a pas pu
 ;;      résoudre statiquement un appel d'opérateur. Voir l'analyse comparative complète (FR/EN/IT) dans annot+.rkt,
 ;;      au-dessus de operator-associativity-recursion-and-get-return-type-of-procedure.
 ;; EN : this runtime dispatcher implements the SAME algorithm (flat/direct lookup, then recursive left-associative
 ;;      split) as operator-associativity-recursion / operator-associativity-recursion-and-get-return-type-of-procedure
-;;      in SRFI-105-for-Racket/bootstrapping/annot+.rkt, but over real values (Racket predicates) instead of
+;;      in SRFI-105/bootstrapping/annot+.rkt, but over real values (Racket predicates) instead of
 ;;      statically-inferred types/symbols: it is the actual procedure called when annot+.rkt could not resolve an
 ;;      operator call statically. See the full comparative analysis (FR/EN/IT) in annot+.rkt, above
 ;;      operator-associativity-recursion-and-get-return-type-of-procedure.
 ;; IT : questo dispatcher a runtime implementa lo STESSO algoritmo (ricerca diretta poi divisione associativa
 ;;      sinistra recursiva) di operator-associativity-recursion / operator-associativity-recursion-and-get-return-type-of-procedure
-;;      in SRFI-105-for-Racket/bootstrapping/annot+.rkt, ma su valori reali (predicati Racket) invece che su
+;;      in SRFI-105/bootstrapping/annot+.rkt, ma su valori reali (predicati Racket) invece che su
 ;;      tipi/simboli inferiti staticamente : è la procedura effettivamente chiamata quando annot+.rkt non è
 ;;      riuscito a risolvere staticamente una chiamata di operatore. Vedi l'analisi comparativa completa
 ;;      (FR/EN/IT) in annot+.rkt, sopra operator-associativity-recursion-and-get-return-type-of-procedure.

@@ -9,7 +9,9 @@
 SHELL := /bin/bash
 
 # path to SRFI-110 directory
-SRFI-110=../SRFI-110-for-Racket
+#SRFI-110=../SRFI-110-for-Racket
+# the collection SRFI-110 of the package Scheme-PLUS-for-Racket
+SRFI-110=..
 
 # for MacOS:
 SCHEME_EXEC=racket

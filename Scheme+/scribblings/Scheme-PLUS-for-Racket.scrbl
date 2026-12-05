@@ -94,9 +94,9 @@ Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]
 @defmodule[SRFI-105 #:reader #:no-declare #:link-target? #f]{
 This reader package provides the SRFI-105 Curly Infix reader/parser used with Scheme+.
 
-Source code: @url["https://github.com/damien-mattei/SRFI-105-for-Racket"]
+Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-105"]
 
-Package: @url["https://pkgs.racket-lang.org/package/SRFI-105-for-Racket"]
+Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection SRFI-105)
 
 @hyperlink["https://srfi.schemers.org/srfi-105/srfi-105.html"]{Scheme Request For Implementations 105}
 
@@ -118,9 +118,9 @@ Not required:
 @defmodule[SRFI-110 #:reader #:no-declare #:link-target? #f]{
 This other reader package provides also the Curly Infix reader/parser as it is also part of SRFI-110 specifications and implementation.
 
-Source code: @url["https://github.com/damien-mattei/SRFI-110-for-Racket"]
+Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-110"]
 
-Package: @url["https://pkgs.racket-lang.org/package/SRFI-110-for-Racket"]
+Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection SRFI-110)
 
 @hyperlink["https://srfi.schemers.org/srfi-110/srfi-110.html"]{Scheme Request For Implementations 110}
 
@@ -1976,7 +1976,7 @@ This works also for assignment if your object is mutable:
 #(#(1 2 3) #(4 5 10))
 }|
 
-See the full example at @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racket/matrix-by-vectors+.rkt"]
+See the full example at @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/Scheme+/examples/racket/matrix-by-vectors+.rkt"]
 
 The floating point matrices of the package @tt{sci} (@racket[flomat]) are no more built in Scheme+: @tt{sci} requires the libraries libgfortran, BLAS and LAPACK, without them @racket[(require Scheme+)] failed. A program that uses them requires @racket[flomat] and overloads the square brackets:
 
@@ -2761,7 +2761,7 @@ The curve below is computed by a neural network trained by this retropropagation
 @(define-runtime-path neural-harmonic-oscillator-and-equation-computed-harmonic-oscillator "neural-harmonic-oscillator-and-equation-computed-harmonic-oscillator.png")
 @centerline{@image[#:scale 1.1 neural-harmonic-oscillator-and-equation-computed-harmonic-oscillator]}
 
-See the full program at @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racket/exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt"] and its matrices at @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racket/matrix-by-vectors+.rkt"] .
+See the full program at @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/Scheme+/examples/racket/exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt"] and its matrices at @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/Scheme+/examples/racket/matrix-by-vectors+.rkt"] .
 
 
 @section[#:tag "sweet-expressions"]{Sweet expressions}
@@ -2908,7 +2908,7 @@ Again you will have all the information about errors with the true line number d
 
 Another method is to use the Makefile provided:
 
-@url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/racket/Makefile"]
+@url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/Scheme+/examples/racket/Makefile"]
 
 Put the Makefile in the same directory as your Scheme+ program and type in the terminal @bold{make}.
 The Makefile will parse all the Scheme+ programs in the same directory and generate the scheme version in @bold{MODULE_DIRECTORY=parsed_files_directory}. You can then just load and run the parsed files in Racket GUI to use all the Racket features and tools (macro stepper, etc) for debugging.
@@ -2918,18 +2918,18 @@ A generated file is the code that the reader gives to the Racket compiler: when 
 Example:
 
 @verbatim|{
-mattei@acer:~/Dropbox/git/Scheme-PLUS-for-Racket/main/Scheme-PLUS-for-Racket/examples/chaos$ ls -la
+mattei@acer:~/Dropbox/git/Scheme-PLUS-for-Racket/main/Scheme-PLUS-for-Racket/Scheme+/examples/chaos$ ls -la
 total 28K
 drwxrwxr-x 3 mattei mattei 4,0K sept. 21 17:42 .
 drwxrwxr-x 7 mattei mattei 4,0K sept. 26 22:06 ..
 -rw-r--r-- 1 mattei mattei  12K sept. 21 17:42 chaos+.rkt
 -rw-rw-r-- 1 mattei mattei 1,5K nov.  23  2024 Makefile
 drwxrwxr-x 2 mattei mattei 4,0K déc.  16  2024 parsed_files_directory
-mattei@acer:~/Dropbox/git/Scheme-PLUS-for-Racket/main/Scheme-PLUS-for-Racket/examples/chaos$ make
+mattei@acer:~/Dropbox/git/Scheme-PLUS-for-Racket/main/Scheme-PLUS-for-Racket/Scheme+/examples/chaos$ make
 PARSING chaos+.rkt :
-../../../../../SRFI-105-for-Racket/src/curly-infix2prefix4racket.rkt chaos+.rkt > parsed_files_directory/chaos+.rkt
+../../../SRFI-105/src/curly-infix2prefix4racket.rkt chaos+.rkt > parsed_files_directory/chaos+.rkt
 
-mattei@acer:~/Dropbox/git/Scheme-PLUS-for-Racket/main/Scheme-PLUS-for-Racket/examples/chaos$ ls -la parsed_files_directory/
+mattei@acer:~/Dropbox/git/Scheme-PLUS-for-Racket/main/Scheme-PLUS-for-Racket/Scheme+/examples/chaos$ ls -la parsed_files_directory/
 total 16
 drwxrwxr-x 2 mattei mattei 4096 déc.  16  2024 .
 drwxrwxr-x 3 mattei mattei 4096 sept. 21 17:42 ..
@@ -2972,7 +2972,7 @@ The differences and the limits:
 
 More examples can be found in this directory and subdirectories:
 
-@url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/examples/"]
+@url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/blob/main/Scheme+/examples/"]
 
 
 @(define-runtime-path neural-sine-and-sine "neural-sine-and-sine.png")

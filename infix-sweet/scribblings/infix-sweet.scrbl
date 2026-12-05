@@ -56,4 +56,4 @@ module example racket
 }|
 
 
-This is simply an alias of SRFI-110 for Racket: @url["https://pkgs.racket-lang.org/package/SRFI-110-for-Racket"]
+This is simply an alias of SRFI-110 for Racket: the collection SRFI-110 of the package @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]

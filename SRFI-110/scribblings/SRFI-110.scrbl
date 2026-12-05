@@ -17,9 +17,9 @@ or:
 @defmodule[SRFI-110 #:reader]{
 This reader package provides the SRFI-110 Curly Infix,Neoteric and Sweet expressions reader/parser.
 
-Source code: @url["https://github.com/damien-mattei/SRFI-110-for-Racket"]
+Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-110"]
 
-Package: @url["https://pkgs.racket-lang.org/package/SRFI-110-for-Racket"]
+Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection SRFI-110)
 }
 
 

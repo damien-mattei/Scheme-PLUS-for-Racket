@@ -34,4 +34,4 @@ Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]
 }
 
 
-This is simply an alias of SRFI-105 Curly Infix for Racket Scheme: @url["https://pkgs.racket-lang.org/package/SRFI-105-for-Racket"]
+This is simply an alias of SRFI-105 Curly Infix for Racket Scheme: the collection SRFI-105 of the package @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]

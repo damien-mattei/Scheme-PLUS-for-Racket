@@ -10,7 +10,7 @@ or:
 #reader curly-infix
 
 
-Install as a package with the [package manager](https://pkgs.racket-lang.org/package/curly-infix) (could be a few hours delay from github.com to pkgs.racket-lang.org) or from Gitlab source code.
+Install as a package with the [package manager](https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket) (the package Scheme-PLUS-for-Racket , that contains the collection curly-infix) (could be a few hours delay from github.com to pkgs.racket-lang.org) or from Gitlab source code.
 
 <!-- 
 ## 💙 Support My Work

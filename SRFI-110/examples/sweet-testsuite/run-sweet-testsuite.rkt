@@ -1,7 +1,7 @@
 #lang racket/base
 
 ;; Run the test suite of the sweet-expression reader (SRFI 110) of the "Readable Lisp S-expressions Project"
-;; (sweet-testsuite.txt , next to this file) with the reader of SRFI-110-for-Racket.
+;; (sweet-testsuite.txt , next to this file) with the reader of SRFI-110.
 ;;
 ;; Run it with :   racket run-sweet-testsuite.rkt
 ;;

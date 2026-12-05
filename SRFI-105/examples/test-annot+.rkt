@@ -4,7 +4,7 @@
 ;; (vector-map, map, apply, vector-ref, list-ref) and the {container[index]} bracket-apply sugar.
 ;;
 ;; Written as a genuine Scheme+ program, exactly like SRFI-110's own examples (see
-;; ../../SRFI-110-for-Racket/examples/overload-example+.rkt) : run through the real
+;; ../../SRFI-110/examples/overload-example+.rkt) : run through the real
 ;; #lang reader SRFI-105 pipeline (curly-infix reading + annotation/specialization), not by poking
 ;; the annot+ internals (annot, init-annot-data, ...) directly.
 ;;

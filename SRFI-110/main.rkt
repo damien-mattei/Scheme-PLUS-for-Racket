@@ -24,11 +24,6 @@
             process-care-of-quotes
             process-care-of-quotes-repl)
            (only-in srfi/1 first second third))
-  (define info-getter (get-info '("SRFI-110")))
-  (define version
-    (cond
-     ((procedure? info-getter) (info-getter 'version))
-     (else info-getter)))
   (define scheme+-info-getter (get-info '("Scheme+")))
   (define scheme+-version
     (cond
@@ -38,9 +33,7 @@
   (when verbose
     (display
      (string-append
-      "SRFI 110 Curly Infix,Neoteric and Sweet expressions v"
-      version
-      " for Scheme+ v"
+      "SRFI 110 Curly Infix,Neoteric and Sweet expressions for Scheme+ v"
       scheme+-version
       " by Damien Mattei."))
     (newline)

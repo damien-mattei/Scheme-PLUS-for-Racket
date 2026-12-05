@@ -14,7 +14,7 @@ It is an alias of SRFI-110 for Racket : the curly infix expressions of SRFI 105 
 expressions of SRFI 110.
 
 
-Install as a package with the [package manager](https://pkgs.racket-lang.org/package/infix-sweet) (could be a few hours delay from github.com to pkgs.racket-lang.org) or from Github source code.
+Install as a package with the [package manager](https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket) (the package Scheme-PLUS-for-Racket , that contains the collection infix-sweet) (could be a few hours delay from github.com to pkgs.racket-lang.org) or from Github source code.
 
 <br>
 
