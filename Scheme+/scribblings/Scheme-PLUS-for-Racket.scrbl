@@ -107,7 +107,7 @@ Optional but recommended:
 @defmodule[curly-infix #:reader #:no-declare #:link-target? #f]{
 curly-infix is an alias more friendly to read and say than the enigmatic "SRFI-105" (that sounds like R2-D2).
 
-Source code: @url["https://github.com/damien-mattei/curly-infix"]
+Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/curly-infix"]
 
 Package: @url["https://pkgs.racket-lang.org/package/curly-infix"]
 
@@ -129,7 +129,7 @@ Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (th
 @defmodule[infix-sweet #:reader #:no-declare #:link-target? #f]{
 infix-sweet is an alias of SRFI-110, as curly-infix is an alias of SRFI-105: @litchar{#lang reader infix-sweet} reads the curly infix expressions of SRFI 105 and the neoteric and sweet expressions of SRFI 110 (see @secref["sweet-expressions"]).
 
-Source code: @url["https://github.com/damien-mattei/infix-sweet"]
+Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/infix-sweet"]
 
 Package: @url["https://pkgs.racket-lang.org/package/infix-sweet"]
 
@@ -280,10 +280,10 @@ Here is the source code of @bold{REPL-Scheme-PLUS.rkt} which is also a typical e
 
 If you installed Scheme+ with the Package Manager of the DrRacket the place of the above file @bold{REPL-Scheme-PLUS.rkt} depends on your system and scope of installation of @bold{Scheme+}.
 
-For example under Linux and for a user installation of @bold{Scheme+}, @bold{REPL-Scheme-PLUS.rkt} should be relative to your home directory in the @bold{.local/share/racket} subdirectory (@bold{.racket} with the older versions of Racket) followed by a path depending on the version of Racket and finally in @bold{pkgs/Scheme-PLUS-for-Racket/src}.
+For example under Linux and for a user installation of @bold{Scheme+}, @bold{REPL-Scheme-PLUS.rkt} should be relative to your home directory in the @bold{.local/share/racket} subdirectory (@bold{.racket} with the older versions of Racket) followed by a path depending on the version of Racket and finally in @bold{pkgs/Scheme-PLUS-for-Racket/Scheme+/src}.
 
 Example under Linux with a user (mattei) installation of @bold{Scheme+} and the 9.3 version of Racket:
-@bold{/home/mattei/.local/share/racket/9.3/pkgs/Scheme-PLUS-for-Racket/src/REPL-Scheme-PLUS.rkt}
+@bold{/home/mattei/.local/share/racket/9.3/pkgs/Scheme-PLUS-for-Racket/Scheme+/src/REPL-Scheme-PLUS.rkt}
 
 You could simply open the above file in @bold{DrRacket} to work with @bold{Scheme+}.
 

@@ -17,7 +17,7 @@ or:
 @defmodule[curly-infix #:reader]{
 This reader package provides the curly-infix reader/parser for DrRacket.
 
-Source code: @url["https://github.com/damien-mattei/curly-infix"]
+Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/curly-infix"]
 
 Package: @url["https://pkgs.racket-lang.org/package/curly-infix"]
 }
