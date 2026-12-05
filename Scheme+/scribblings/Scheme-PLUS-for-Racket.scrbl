@@ -29,9 +29,10 @@
 @; a float that takes no width (margin-right = - its width - margin-left) : it goes into the right margin
 @para[#:style (make-style #f (list (attributes '((style . "float: right; margin: 2px -72px 0 20px;")))))]{@hyperlink["https://www.lisperati.com/logo.html"]{@image[#:scale 0.63 lisplogo]}}
 
-@; the two essential packages at the top (as most packages are presented) , the complete descriptions are below
+@; Scheme+ and its reader at the top (as most packages are presented) , the complete descriptions are below ; one package :
+@; its label only on the first line
 @defmodule[Scheme+ #:no-declare #:link-target? #f]
-@defmodule[SRFI-105 #:reader #:no-declare #:link-target? #f]
+@defmodule[curly-infix #:reader #:no-declare #:link-target? #f #:packages ()]
 
 Scheme+ is Scheme with, in addition, infix expressions (with the precedence of the operators), postfix expressions, the square brackets @litchar{[ ]} of the other languages to access arrays, strings and hash tables, operators of assignment and definition, and an optional type annotation with type inference, which specializes the operators at read time. They can be mixed with the usual Scheme syntax:
 
