@@ -94,10 +94,6 @@ Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]
 @defmodule[SRFI-105 #:reader #:no-declare #:link-target? #f]{
 This reader package provides the SRFI-105 Curly Infix reader/parser used with Scheme+.
 
-Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-105"]
-
-Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection SRFI-105)
-
 @hyperlink["https://srfi.schemers.org/srfi-105/srfi-105.html"]{Scheme Request For Implementations 105}
 
 }
@@ -107,10 +103,6 @@ Optional but recommended:
 @defmodule[curly-infix #:reader #:no-declare #:link-target? #f]{
 curly-infix is an alias more friendly to read and say than the enigmatic "SRFI-105" (that sounds like R2-D2).
 
-Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/curly-infix"]
-
-Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection curly-infix)
-
 }
 
 Not required:
@@ -118,20 +110,12 @@ Not required:
 @defmodule[SRFI-110 #:reader #:no-declare #:link-target? #f]{
 This other reader package provides also the Curly Infix reader/parser as it is also part of SRFI-110 specifications and implementation.
 
-Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-110"]
-
-Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection SRFI-110)
-
 @hyperlink["https://srfi.schemers.org/srfi-110/srfi-110.html"]{Scheme Request For Implementations 110}
 
 }
 
 @defmodule[infix-sweet #:reader #:no-declare #:link-target? #f]{
 infix-sweet is an alias of SRFI-110, as curly-infix is an alias of SRFI-105: @litchar{#lang reader infix-sweet} reads the curly infix expressions of SRFI 105 and the neoteric and sweet expressions of SRFI 110 (see @secref["sweet-expressions"]).
-
-Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/infix-sweet"]
-
-Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection infix-sweet)
 
 }
 

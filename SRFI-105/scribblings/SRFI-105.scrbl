@@ -16,10 +16,6 @@ or:
 
 @defmodule[SRFI-105 #:reader]{
 This reader package provides the SRFI-105 Curly Infix reader/parser.
-
-Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket/tree/main/SRFI-105"]
-
-Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"] (the collection SRFI-105)
 }
 
 
