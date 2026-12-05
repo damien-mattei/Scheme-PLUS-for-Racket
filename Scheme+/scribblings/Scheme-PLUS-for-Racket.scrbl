@@ -82,7 +82,7 @@ Scheme+ is used with a Curly Infix reader. The package Scheme-PLUS-for-Racket co
 
 
 
-@defmodule[Scheme+]{
+@defmodule[Scheme+ #:packages ()]{
 This package provides the Scheme+ language definitions.
 
 Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket"]
@@ -91,26 +91,26 @@ Package: @url["https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket"]
 }
 
 
-@defmodule[SRFI-105 #:reader #:no-declare #:link-target? #f]{
+@defmodule[SRFI-105 #:reader #:no-declare #:link-target? #f #:packages ()]{
 This reader provides the SRFI-105 Curly Infix reader/parser used with Scheme+.
 
 @hyperlink["https://srfi.schemers.org/srfi-105/srfi-105.html"]{Scheme Request For Implementations 105}
 
 }
 
-@defmodule[curly-infix #:reader #:no-declare #:link-target? #f]{
+@defmodule[curly-infix #:reader #:no-declare #:link-target? #f #:packages ()]{
 curly-infix is an alias more friendly to read and say than the enigmatic "SRFI-105" (that sounds like R2-D2).
 
 }
 
-@defmodule[SRFI-110 #:reader #:no-declare #:link-target? #f]{
+@defmodule[SRFI-110 #:reader #:no-declare #:link-target? #f #:packages ()]{
 This other reader provides also the Curly Infix reader/parser , as it is also part of SRFI-110 specifications and implementation , with the neoteric and sweet expressions (see @secref["sweet-expressions"]).
 
 @hyperlink["https://srfi.schemers.org/srfi-110/srfi-110.html"]{Scheme Request For Implementations 110}
 
 }
 
-@defmodule[infix-sweet #:reader #:no-declare #:link-target? #f]{
+@defmodule[infix-sweet #:reader #:no-declare #:link-target? #f #:packages ()]{
 infix-sweet is an alias of SRFI-110, as curly-infix is an alias of SRFI-105: @litchar{#lang reader infix-sweet} reads the curly infix expressions of SRFI 105 and the neoteric and sweet expressions of SRFI 110 (see @secref["sweet-expressions"]).
 
 }

@@ -21,7 +21,7 @@ This reader provides the curly-infix reader/parser for DrRacket.
 
 Designed to be used with Scheme+:
 
-@defmodule[Scheme+ #:no-declare #:link-target? #f]{
+@defmodule[Scheme+ #:no-declare #:link-target? #f #:packages ()]{
 This package provides the Scheme+ language definitions.
 
 Source code: @url["https://github.com/damien-mattei/Scheme-PLUS-for-Racket"]
