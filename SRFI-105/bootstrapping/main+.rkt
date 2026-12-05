@@ -43,8 +43,9 @@
          (only-in Scheme+/care-of-quotes process-care-of-quotes process-care-of-quotes-repl) ; the pragmas CARE-OF-QUOTES-ON / CARE-OF-QUOTES-OFF
          (only-in srfi/1 first second third))
 
-(define info-getter (get-collection-info '("SRFI-105")))
-(define version (cond ((procedure? info-getter) (info-getter 'version))
+; the package Scheme-PLUS-for-Racket has one version number , the one of Scheme+ : the banner displays only this one
+#;(define info-getter (get-collection-info '("SRFI-105")))
+#;(define version (cond ((procedure? info-getter) (info-getter 'version))
 		      (else info-getter)))
 
 ; version of Scheme+ (displayed in the banner), read in its info.rkt the same way
@@ -63,7 +64,7 @@
 (define verbose 1)
 
 (when verbose
-  (display (string-append "SRFI 105 Curly Infix v" version " for Scheme+ v" scheme+-version " by Damien Mattei.")) (newline)
+  (display (string-append "SRFI 105 Curly Infix for Scheme+ v" scheme+-version " by Damien Mattei.")) (newline)
   (display "(based on code from David A. Wheeler and Alan Manuel K. Gloria.)") (newline))
 
 (when {verbose > 1}

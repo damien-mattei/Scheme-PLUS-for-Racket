@@ -53,8 +53,9 @@
 (define stdout (current-output-port))
 
 ;; versions displayed in the banner, read in the info.rkt files as in main.rkt
-(define info-getter (get-collection-info '("SRFI-110")))
-(define version (cond ((procedure? info-getter) (info-getter 'version))
+; the package Scheme-PLUS-for-Racket has one version number , the one of Scheme+ : the banner displays only this one
+#;(define info-getter (get-collection-info '("SRFI-110")))
+#;(define version (cond ((procedure? info-getter) (info-getter 'version))
 		      (else info-getter)))
 (define scheme+-info-getter (get-collection-info '("Scheme+")))
 (define scheme+-version (cond ((procedure? scheme+-info-getter) (scheme+-info-getter 'version))
@@ -175,7 +176,7 @@
 
 
   (when verbose
-	(display (string-append "SRFI 110 Curly Infix,Neoteric and Sweet expressions v" version " for Scheme+ v" scheme+-version " by Damien Mattei.") stderr) (newline stderr)
+	(display (string-append "SRFI 110 Curly Infix,Neoteric and Sweet expressions for Scheme+ v" scheme+-version " by Damien Mattei.") stderr) (newline stderr)
 	(display "(based on code from David A. Wheeler and Alan Manuel K. Gloria.)" stderr) (newline stderr) (newline stderr)
 	(newline stderr))
 
