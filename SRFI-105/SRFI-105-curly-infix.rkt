@@ -1233,7 +1233,9 @@
       (cond
          ((eof-object? c) '())
          ((ismember? c delims) '())
-         (#t (cons (read-char port) (read-until-delim port delims))))))
+         (#t #;(cons (read-char port) (read-until-delim port delims)) ; the order of evaluation of the arguments of a call is not specified in Scheme (Chez : often right to left)
+	     (read-char port) ; consume c , then read the rest
+	     (cons c (read-until-delim port delims))))))
 
   (define (read-error message)
     ;; (display "Error: ")
@@ -1502,8 +1504,8 @@
       ((eof-object? (peek-char port)) (peek-char port))
       (#t
         ; Not EOF. Read in the next character, and start acting on it.
-        (let ((c (read-char port))
-              (rest (read-until-delim port neoteric-delimiters)))
+        (#;let let* ((c (read-char port)) ; let* : c then rest , the order of the inits of a let is not specified in Scheme
+                     (rest (read-until-delim port neoteric-delimiters)))
           (cond
             ((null? rest) c) ; only one char after #\ - so that's it!
             (#t
