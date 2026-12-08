@@ -34,7 +34,7 @@
 @defmodule[Scheme+ #:no-declare #:link-target? #f]
 @defmodule[curly-infix #:reader #:no-declare #:link-target? #f #:packages ()]
 
-Scheme+ is Scheme with, in addition, infix expressions (with the precedence of the operators), postfix expressions, the square brackets @litchar{[ ]} of the other languages to access arrays, strings and hash tables, operators of assignment and definition, and an optional type annotation with type inference, which specializes the operators at read time. They can be mixed with the usual Scheme syntax:
+Scheme+ is Scheme with, in addition, infix expressions (with the precedence of the operators), postfix expressions, the square brackets @litchar{[ ]} of the other languages to access arrays, strings and hash tables, operators of assignment and definition, overloading of operators and procedures, and an optional type annotation with type inference, which specializes the operators and procedures at read time. They can be mixed with the usual Scheme syntax:
 
 @codeblock|{
 (define (norm x0 y0 x1 y1)
@@ -2018,6 +2018,21 @@ A local variable hides the type of an outer variable of the same name: the type 
                (list "trapezoids, 2·10⁷ steps" "378 ms" "377 ms" "72 ms" "72 ms" "5.3 ×"))]
 
 CPU times with Racket 9.3, the median of 3 series of 7 runs; the gain is the one of Scheme+ annotated over Scheme (Typed Racket on the integers: @racket[Fixnum] / @racket[Integer]). The sources of these benchmarks are in the sub-directory @bold{examples/benchmarks/} of Scheme+: @tt{racket run-benchmarks.rkt} runs all the versions.
+
+@bold{Scheme+ on four Schemes.} The same program runs with Scheme+ for Racket, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa} and for CHICKEN: the retropropagation with vectors of vectors of floats (@tt{exo_retropropagationNhidden_layers_matrix_v3_by_vectors}, see @secref["annotation-example"]), compiled, with the type annotation. The time is the one of the learning of its network SINE (50 000 iterations):
+
+@; the table of the four Schemes carries an HTML anchor for a link : Scheme-PLUS-for-Racket.html#benchmarks-schemes
+@tabular[#:style (make-style 'boxed (list (attributes '((id . "benchmarks-schemes")))))
+         #:sep @hspace[3]
+         #:column-properties '(left left right)
+         #:row-properties '(bottom-border ())
+         (list (list @bold{Scheme} @bold{compiled by} @bold{SINE})
+               (list "Racket 9.3 CS" @tt{raco make} "28 s")
+               (list "CHICKEN 6.1.0" @tt{csc -O5} "38 s")
+               (list "Kawa 3.1.1" @tt{kawa -C} "69 s")
+               (list "Guile 3.0.9" "the compiler of Guile" "77 s"))]
+
+Elapsed times of one run, on the same computer (Linux, power profile @italic{performance}), measured in December 2026; they are precise to about 2 s.
 
 @subsection[#:tag "annotation-on"]{Activating the pass}
 
