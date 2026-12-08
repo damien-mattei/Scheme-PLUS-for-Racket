@@ -72,7 +72,7 @@ Scheme+ makes the access and the assignment easy for arrays, strings, hash table
 
 What Scheme+ is not: Scheme+ is not a DSL (Domain Specific Language) a contrario Scheme+ tends to be the more universal possible and to be applied in a lot of domains.
 
-Scheme+ is available for different Scheme implementations: Racket, Guile, Kawa... the Racket implementation is for now (2026) the most advanced.
+Scheme+ is available for different Scheme implementations: Racket, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa}, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chicken"]{CHICKEN}... the Racket implementation is for now (2026) the most advanced.
 
 @; the REPL of Scheme+ in a terminal
 @(define-runtime-path scheme-cli "scheme-cli.png")
@@ -2019,7 +2019,7 @@ A local variable hides the type of an outer variable of the same name: the type 
 
 CPU times with Racket 9.3, the median of 3 series of 7 runs; the gain is the one of Scheme+ annotated over Scheme (Typed Racket on the integers: @racket[Fixnum] / @racket[Integer]). The sources of these benchmarks are in the sub-directory @bold{examples/benchmarks/} of Scheme+: @tt{racket run-benchmarks.rkt} runs all the versions.
 
-@bold{Scheme+ on four Schemes.} The same program runs with Scheme+ for Racket, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa} and for CHICKEN: the retropropagation with vectors of vectors of floats (@tt{exo_retropropagationNhidden_layers_matrix_v3_by_vectors}, see @secref["annotation-example"]), compiled, with the type annotation. The time is the one of the learning of its network SINE (50 000 iterations):
+@bold{Scheme+ on four Schemes.} The same program runs with Scheme+ for Racket, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa} and for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chicken"]{CHICKEN}: the retropropagation with vectors of vectors of floats (@tt{exo_retropropagationNhidden_layers_matrix_v3_by_vectors}, see @secref["annotation-example"]), compiled, with the type annotation. The time is the one of the learning of its network SINE (50 000 iterations):
 
 @; the table of the four Schemes carries an HTML anchor for a link : Scheme-PLUS-for-Racket.html#benchmarks-schemes
 @tabular[#:style (make-style 'boxed (list (attributes '((id . "benchmarks-schemes")))))
