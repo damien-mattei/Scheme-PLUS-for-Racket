@@ -9,6 +9,8 @@ https://docs.racket-lang.org/Scheme-PLUS-for-Racket/index.html
 
 mirror : https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html
 
+Other versions : Scheme+ for [Guile](https://github.com/damien-mattei/Scheme-PLUS-for-Guile) , for [Kawa](https://github.com/damien-mattei/Scheme-PLUS-for-Kawa) and for [CHICKEN](https://github.com/damien-mattei/Scheme-PLUS-for-Chicken).
+
 <!--
 
 ## 💙 Support My Work
