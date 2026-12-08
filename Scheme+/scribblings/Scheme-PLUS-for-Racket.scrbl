@@ -63,6 +63,8 @@ Scheme+ is an extension of the syntax of the Scheme language.
 
 Scheme+ adds to Scheme a way to use also infix and even postfix notation with a compatibility near 100% and not as a sub-system of Lisp syntax as it is often done but with a complete integration in the Scheme reader/parser system and also for Racket at REPL (Read Eval Print Loop).
 
+@bold{From the parser to the compiler.} The reader (or the parser) of Scheme+ does more than reading a new syntax: it parses the infix expressions with the precedence of the operators, chooses at read time the procedure of an overload and the accessor of the square brackets, and, with the type annotation, infers the types and rewrites the operations into the primitives of the floats and of the fixnums. This is the work of the front end of a compiler: Scheme+ is a first stage of compilation, from source to source, before the compiler of the Scheme implementation (the one of Racket, @tt{csc} for CHICKEN, the compiler of Kawa to the Java virtual machine), which then receives a code without choices at run time, that it can optimize. See @secref["benchmarks"].
+
 Scheme+ is to Scheme what a concept-car is to automobile. Scheme+ is a concept-language. It is ideally what should be a modern Scheme.
 As Scheme+ syntax is compatible with Scheme syntax you can mix the two syntaxes in the same program. 
 
