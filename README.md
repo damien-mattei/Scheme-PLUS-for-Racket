@@ -57,6 +57,10 @@ A Scheme+ program can be compiled to JavaScript with [RacketScript](https://gith
 
 The type annotation and inference system to improve speed to top is now available, see version 18.0 below.
 
+**Changes of version 21.1.1:**
+
+The readers of SRFI 105 and SRFI 110 read the characters of a port in a fixed order (`let*` in `process-char` , the character read before the rest in `read-until-delim` of SRFI 105 , and in `read-digits` , `read-symbol-elements` and `accumulate-ichar` of SRFI 110) : the order of evaluation of the arguments of a call and of the inits of a `let` is not specified in Scheme ; the results are the same in Racket. The example of back propagation version 4 (`examples/racket/retropropagation-v4/`) reads the fields of its class once , in local variables (`{z <+ (get-field z this)}`) , and its product of matrices sums flonums : the learning of SINE takes 10 s instead of 26 s for the version 3 , with the same results. The documentation : the benchmarks of Scheme+ on five Schemes (Racket , Chez Scheme , CHICKEN , Kawa , Guile) , the gain of the type annotation measured again (about 15 times) , the links to Scheme+ for Guile , Kawa , CHICKEN and Chez Scheme.
+
 **Changes of version 21.1:**
 
 Scheme+ for Racket is now one package , Scheme-PLUS-for-Racket , instead of five : the packages SRFI-105-for-Racket , SRFI-110-for-Racket , curly-infix and infix-sweet are merged into it , with their history. The collections and the module names do not change (`(require Scheme+)` , `#lang reader SRFI-105` , `#lang reader SRFI-110` , `#lang reader curly-infix` , `#lang reader infix-sweet`) : the programs do not change. In the repository the collections are the directories `Scheme+/` , `SRFI-105/` , `SRFI-110/` , `curly-infix/` and `infix-sweet/`. The package has one version number , the one of Scheme+ , and the banners of the readers display only this one. A package that depended on SRFI-105-for-Racket or SRFI-110-for-Racket must now depend on Scheme-PLUS-for-Racket.

@@ -5,7 +5,7 @@
 (define pkg-name "Scheme-PLUS-for-Racket")
 (define collection 'multi)
 (define pkg-desc "Scheme+ for Racket , with the readers SRFI-105 (curly infix) and SRFI-110 (sweet-expressions) and the languages curly-infix and infix-sweet")
-(define version "21.1")
+(define version "21.1.1")
 (define pkg-authors '(mattei))
 (define license 'LGPL-3.0-or-later)
 (define deps '("base"
