@@ -189,7 +189,7 @@ A program that uses flomat requires it (the package sci must be installed) and o
 (overload-square-brackets (flonum?) ref mset! (flomat? number? number?)) ; M[i j]
 ```
 
-The example exo_retropropagationNhidden_layers_matrix_v3+.rkt (with matrix+.rkt) works this way ; exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt needs only Scheme+ and is faster.
+The example exo_retropropagationNhidden_layers_matrix_v3+.rkt (with matrix+.rkt) works this way ; exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt needs only Scheme+ and is faster , and its version 4 , retropropagation-v4/exo_retropropagationNhidden_layers_matrix_v4_by_vectors+.rkt , is faster again (it reads the fields of its class once , in local variables).
 
 Documentation has been updated explaining how to find the Scheme+ REPL on an installation via the DrRacket Package Manager.
 

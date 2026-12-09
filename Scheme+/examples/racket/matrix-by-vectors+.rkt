@@ -84,12 +84,17 @@ ANNOTATION-ON
   (when {p1 ≠ n2} (error "matrix-by-vectors.* : matrix product impossible, incompatible dimensions"))
 
   (type vector? v1 v2 {v1[]} {v2[]}) ; vectors of vectors : v1[i][k] and v2[k][j] are specialized for vectors
+  ;; the elements are reals : the product below is typed (fl+ , fl*) ; without these types each * would go through the
+  ;; overload of * defined below for the matrices , and the sum would stay generic
+  (type ℝ {v1[][]} {v2[][]})
   {v1 <- (matrix-vect-v M1)}
   {v2 <- (matrix-vect-v M2)}
-  
+
   (define (res i j)
-    {sum <- 0}
+    #;{sum <- 0}
+    {sum <- 0.0} ; a flonum from the start (with the exact 0 the sum would not be typed)
     (type ℕ i j k)
+    (type ℝ sum)
     (for ({k <- 0} {k < p1} {k <- k + 1})
     	 {sum <- sum + v1[i][k] * v2[k][j]}) ; here the * should not be yet overloaded (so fast, but to be checked?)
     sum)
