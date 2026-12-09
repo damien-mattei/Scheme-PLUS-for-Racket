@@ -74,7 +74,7 @@ Scheme+ makes the access and the assignment easy for arrays, strings, hash table
 
 What Scheme+ is not: Scheme+ is not a DSL (Domain Specific Language) a contrario Scheme+ tends to be the more universal possible and to be applied in a lot of domains.
 
-Scheme+ is available for different Scheme implementations: Racket, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa}, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chicken"]{CHICKEN}... the Racket implementation is for now (2026) the most advanced.
+Scheme+ is available for different Scheme implementations: Racket, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa}, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chicken"]{CHICKEN}, @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chez"]{Chez Scheme}... the Racket implementation is for now (2026) the most advanced.
 
 @; the REPL of Scheme+ in a terminal
 @(define-runtime-path scheme-cli "scheme-cli.png")
