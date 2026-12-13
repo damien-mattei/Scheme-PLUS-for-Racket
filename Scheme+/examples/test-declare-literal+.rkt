@@ -57,6 +57,9 @@
   (check-reading (string-append with-literal "{x <+ (g -> h)})") '(<+ x (g -> h)))
   (check-reading (string-append with-literal "{f <+ (get-ffi-obj \"f\" lib (_fun -> _pointer))})")
 		 '(<+ f (get-ffi-obj "f" lib (_fun -> _pointer))))
+  ;; the first element is a procedure of the file : (f -> 5) is a call of f , not (-> f 5)
+  (check-reading (string-append without-literal "(define (f x) x) {s <+ (f -> 5)})") '(<+ s (-> f 5)))
+  (check-reading (string-append with-literal "(define (f x) x) {s <+ (f -> 5)})") '(<+ s (f -> 5)))
 
   ;; 3. a declared arithmetic operator is also a literal ; the other operators do not change
   (check-reading (string-append without-literal "{z <+ (a × b)})") '(<+ z (× a b)))

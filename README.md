@@ -57,6 +57,10 @@ A Scheme+ program can be compiled to JavaScript with [RacketScript](https://gith
 
 The type annotation and inference system to improve speed to top is now available, see version 18.0 below.
 
+**Changes of version 22.0:**
+
+A literal declared with `declare-literal` is no more an operator either when the first element of the form is a procedure or a macro of the file : with `(declare-literal ->)` and `(define (f x) x)` , `(f -> 5)` is kept as written (version 21.2 read it `(-> f 5)`) ; the guess of the infix expressions in `( )` checks the literals also for the signs , the composition , the assignments and the definitions. `declare-literal` is now also in Scheme+ for Guile , Kawa , CHICKEN and Chez Scheme : the version 22.0 is the one of the five versions of Scheme+ , at the same level for `declare-literal`. The test `examples/test-declare-literal+.rkt` checks the new case.
+
 **Changes of version 21.2:**
 
 The new declaration `(declare-literal op ...)` tells the parser of Scheme+ to leave `op` as it is written in the rest of the file : `op` is no more an infix operator for it , because it belongs to the syntax of an other macro. For example the `->` of `_fun` in the FFI of Racket : with `(require (except-in Scheme+ ->) ffi/unsafe)` and `(declare-literal ->)` , `(_fun _int -> _int)` and `(_fun -> _pointer)` are kept as written. The declaration concerns the guess of the infix expressions in `( )` and the two parsers (Pratt and the old one) ; it holds only in the file where it is written. The example and test `examples/test-declare-literal+.rkt` , the manual (`declare-literal`).
