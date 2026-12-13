@@ -59,6 +59,11 @@
 		 member-in-data-lst
 		 get-data-lst
 		 reset-data-lst!
+		 insert-in-literal-lst
+		 literal?
+		 get-literal-lst
+		 reset-literal-lst!
+		 without-literals
 		 ;declare-postfix-operator ; now in parser-declarations.rkt
 		 ;verify-if-declare-postfix-operator-then-store-it ; replaced by verify-if-declaration-for-parser-then-store-it in parser-declarations.rkt
 		 ;verify-if-declare-postfix-operator-then-store-it-for-proc ; idem
@@ -287,6 +292,38 @@
 
 (define (reset-data-lst!)
   (set! data-lst '()))
+
+
+;; the literals : symbols declared in the file with declare-literal (see parser-declarations.rkt) , that the infix parser
+;; must leave as they are written , because they belong to the syntax of an other macro : the -> of _fun in the FFI of
+;; Racket , (_fun _pointer -> _void) . A literal is not an operator for the parser , even if it is one of Scheme+
+(define literal-lst '())
+
+(define (insert-in-literal-lst elem) ; insert it only if not already inside
+  (when (not (member elem literal-lst))
+    (set! literal-lst (cons elem literal-lst))))
+
+(define (literal? elem) ; elem : a symbol or a syntax object
+  (define d (if (syntax? elem) (syntax->datum elem) elem))
+  (and (symbol? d)
+       (member d literal-lst)
+       #t))
+
+(define (get-literal-lst)
+  literal-lst)
+
+(define (reset-literal-lst!) ; each file read starts with no literal
+  (set! literal-lst '()))
+
+;; the groups of operators of the parser (infix-operators-lst-for-parser) without the literals , the groups emptied are
+;; removed (the order of the precedences does not change)
+(define (without-literals groups)
+  (if (null? literal-lst)
+      groups
+      (filter pair?
+	      (map (lambda (group)
+		     (filter (lambda (op) (not (literal? op))) group))
+		   groups))))
 
 
 #;(define (declare-postfix-operator op) 

@@ -20,6 +20,10 @@
 ;;
 ;; * the postfix operators : (declare-postfix-operator op ...) written by the user
 ;;
+;; * the literals : (declare-literal op ...) written by the user , symbols that the parser leaves as they are written ,
+;;   even if they are operators of Scheme+ , because they belong to the syntax of an other macro : the -> of
+;;   (_fun _pointer -> _void) in the FFI of Racket
+;;
 ;; * the executables : the procedures and macros of the program, unknown by Racket ; found by the readers (SRFI-105, SRFI-110)
 ;;   in the definitions of procedures and macros, the types of procedures (type procedure? f), the overloadings
 ;;
@@ -33,6 +37,7 @@
 
   (provide declare-postfix-operator ; for the user
 	   declare-prefix-operator ; for the user
+	   declare-literal ; for the user
 	   verify-if-declaration-for-parser-then-store-it
 	   reset-declarations-for-parser!)
 
@@ -59,12 +64,23 @@
        (begin (insert-in-prefix-unary-lst (quote op)) ... (void)))))
 
 
+  ;; (declare-literal op ...) : then the parser leaves op as it is written , it is no more an operator for it :
+  ;; {f <+ (get-ffi-obj "f" lib (_fun _pointer -> _void))} keeps the -> of _fun
+  ;; the reader stores the literals while reading (see verify-if-declaration-for-parser-then-store-it), the macro at the
+  ;; execution for the parser of the runtime
+  (define-syntax declare-literal
+    (syntax-rules ()
+      ((_ op ...)
+       (begin (insert-in-literal-lst (quote op)) ... (void)))))
+
+
   ;; each file read starts with empty declarations (only the factorial ! as postfix operator , only ~ as prefix unary operator)
   (define (reset-declarations-for-parser!)
     (reset-prefix-unary-lst!)
     (reset-postfix-lst!)
     (reset-executables-lst!)
-    (reset-data-lst!))
+    (reset-data-lst!)
+    (reset-literal-lst!))
 
 
   ;; called by the readers on each expression read : stores what the infix parser must know
@@ -79,6 +95,9 @@
 	   #t)
 	  ((eq? (car datum) 'declare-prefix-operator) ; (declare-prefix-operator op ...)
 	   (for-each insert-in-prefix-unary-lst (filter symbol? (cdr datum)))
+	   #f)
+	  ((eq? (car datum) 'declare-literal) ; (declare-literal op ...)
+	   (for-each insert-in-literal-lst (filter symbol? (cdr datum)))
 	   #f)
 	  ((and (memq (car datum) '(overload-unary-operator require-overload-unary-operator)) ; a prefix unary operator
 		(pair? (cdr datum))

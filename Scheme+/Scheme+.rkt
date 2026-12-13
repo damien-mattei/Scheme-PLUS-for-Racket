@@ -174,6 +174,7 @@
    ;; annotation
    declare-postfix-operator
    declare-prefix-operator
+   declare-literal
 
    ;; type annotation
    type ; this is in fact a dummy macro in case some type annotation has been forgotten by the type annotation parser, so that the code can still be compiled and run, but with a warning message
@@ -330,7 +331,7 @@
 
    ;; postfix operators
    Scheme+/factorial
-   (only-in Scheme+/parser-declarations declare-postfix-operator declare-prefix-operator) ; declare-executable and declare-data are internal (written by the reader)
+   (only-in Scheme+/parser-declarations declare-postfix-operator declare-prefix-operator declare-literal) ; declare-executable and declare-data are internal (written by the reader)
 
    ;; type annotation
    Scheme+/type

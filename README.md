@@ -57,6 +57,10 @@ A Scheme+ program can be compiled to JavaScript with [RacketScript](https://gith
 
 The type annotation and inference system to improve speed to top is now available, see version 18.0 below.
 
+**Changes of version 21.2:**
+
+The new declaration `(declare-literal op ...)` tells the parser of Scheme+ to leave `op` as it is written in the rest of the file : `op` is no more an infix operator for it , because it belongs to the syntax of an other macro. For example the `->` of `_fun` in the FFI of Racket : with `(require (except-in Scheme+ ->) ffi/unsafe)` and `(declare-literal ->)` , `(_fun _int -> _int)` and `(_fun -> _pointer)` are kept as written. The declaration concerns the guess of the infix expressions in `( )` and the two parsers (Pratt and the old one) ; it holds only in the file where it is written. The example and test `examples/test-declare-literal+.rkt` , the manual (`declare-literal`).
+
 **Changes of version 21.1.1:**
 
 The readers of SRFI 105 and SRFI 110 read the characters of a port in a fixed order (`let*` in `process-char` , the character read before the rest in `read-until-delim` of SRFI 105 , and in `read-digits` , `read-symbol-elements` and `accumulate-ichar` of SRFI 110) : the order of evaluation of the arguments of a call and of the inits of a `let` is not specified in Scheme ; the results are the same in Racket. The example of back propagation version 4 (`examples/racket/retropropagation-v4/`) reads the fields of its class once , in local variables (`{z <+ (get-field z this)}`) , and its product of matrices sums flonums : the learning of SINE takes 10 s instead of 26 s for the version 3 , with the same results. The documentation : the benchmarks of Scheme+ on five Schemes (Racket , Chez Scheme , CHICKEN , Kawa , Guile) , the gain of the type annotation measured again (about 15 times) , the links to Scheme+ for Guile , Kawa , CHICKEN and Chez Scheme.

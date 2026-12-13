@@ -131,7 +131,7 @@
   (set-annot-flag! #f) ; the pragmas ANNOTATION-ON / ANNOTATION-OFF act only on the file where they are written : each file (for example a module required by the previous one, parsed after it) starts with the annotation off
   (set-annot-on-read! #f) ; no pragma ANNOTATION-ON read yet in this file
   (reset-srfi-strict!) ; a strict SRFI 105 region acts only on the file where it is written : each file starts in the mode written in kernel.rkt
-  (reset-declarations-for-parser!) ; the declarations of postfix operators , procedures , data act only on the file where they are written
+  (reset-declarations-for-parser!) ; the declarations of postfix operators , procedures , data , literals act only on the file where they are written
   (enable-sweet) ; SRFI 110 : a file starts in the indentation (sweet-expression) mode , the directives #!curly-infix , #!sweet , #!no-sweet change the reader of the file
 
 

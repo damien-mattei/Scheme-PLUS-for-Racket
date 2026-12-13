@@ -1724,6 +1724,25 @@ Another example using floating point matrix and computing the transpose of the m
 }
 
 
+@defform[(declare-literal op ...)]{Tell the parser of Scheme+ to leave the symbols @racket[op ...] as they are written: they are no more operators for it, even if they are operators of Scheme+. This is for a symbol that belongs to the syntax of another macro, a literal of that macro as in the list of literals of @racket[syntax-rules]: for example the @racket[->] of @litchar{_fun} in the FFI of Racket. Without the declaration, a form between parentheses of three elements with an operator in the middle is read as infix, so @litchar{(_fun -> _pointer)} would become @litchar{(-> _fun _pointer)}.
+
+A literal is read as any symbol which is not an operator, both in the forms between parentheses and in the infix expressions with several operators. The simple rule of SRFI 105 stays: @litchar{{a -> b}} is still @racket[(-> a b)]. As for the postfix and prefix operators, the declaration acts only on the file where it is written, before the use of the literal.
+
+The declaration changes only the reading. To use the binding of the other macro, exclude the one of Scheme+ from the @racket[require]:
+
+@codeblock|{
+(require (except-in Scheme+ ->) ; the -> of the FFI , that _fun recognizes by its binding
+         ffi/unsafe)
+(declare-literal ->) ; the parser of Scheme+ leaves it as it is written
+{libc <+ (ffi-lib #f)}
+{getpid <+ (get-ffi-obj "getpid" libc (_fun -> _int))}
+{abs-c <+ (get-ffi-obj "abs" libc (_fun _int -> _int))}
+(abs-c -7)
+7
+}|
+}
+
+
 
 @subsection[#:tag "overload"]{Overloading procedures and operators}
 
