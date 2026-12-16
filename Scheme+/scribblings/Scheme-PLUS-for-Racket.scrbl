@@ -2040,21 +2040,22 @@ A local variable hides the type of an outer variable of the same name: the type 
 
 CPU times with Racket 9.3, the median of 3 series of 7 runs; the gain is the one of Scheme+ annotated over Scheme (Typed Racket on the integers: @racket[Fixnum] / @racket[Integer]). The sources of these benchmarks are in the sub-directory @bold{examples/benchmarks/} of Scheme+: @tt{racket run-benchmarks.rkt} runs all the versions.
 
-@bold{Scheme+ on five Schemes.} The same program runs with Scheme+ for Racket, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chicken"]{CHICKEN} and for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chez"]{Chez Scheme}: the retropropagation with vectors of vectors of floats (@tt{exo_retropropagationNhidden_layers_matrix_v3_by_vectors} in the ports, its version 4 @tt{examples/racket/retropropagation-v4/exo_retropropagationNhidden_layers_matrix_v4_by_vectors+.rkt} in Racket, see @secref["annotation-example"]), compiled, with the type annotation, in the safe mode of each Scheme (the types of the arguments are checked). The time is the one of the learning of its network SINE (50 000 iterations):
+@bold{Scheme+ on six Schemes.} The same program runs with Scheme+ for Racket, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chicken"]{CHICKEN}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chez"]{Chez Scheme} and for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Gambit"]{Gambit}: the retropropagation with vectors of vectors of floats (@tt{exo_retropropagationNhidden_layers_matrix_v3_by_vectors} in the ports, its version 4 @tt{examples/racket/retropropagation-v4/exo_retropropagationNhidden_layers_matrix_v4_by_vectors+.rkt} in Racket, see @secref["annotation-example"]), compiled, with the type annotation, in the safe mode of each Scheme (the types of the arguments are checked). The time is the one of the learning of its network SINE (50 000 iterations):
 
-@; the table of the five Schemes carries an HTML anchor for a link : Scheme-PLUS-for-Racket.html#benchmarks-schemes
+@; the table of the six Schemes carries an HTML anchor for a link : Scheme-PLUS-for-Racket.html#benchmarks-schemes
 @tabular[#:style (make-style 'boxed (list (attributes '((id . "benchmarks-schemes")))))
          #:sep @hspace[3]
          #:column-properties '(left left right)
          #:row-properties '(bottom-border ())
          (list (list @bold{Scheme} @bold{compiled by} @bold{SINE})
-               (list "Chez Scheme 10.4.1" @elem{@tt{compile-program}, optimize-level 2} "8 s")
+               (list "Chez Scheme 10.4.1" @elem{@tt{compile-program}, optimize-level 2} "7 s")
                (list "Racket 9.3 CS" @tt{raco make} "10 s")
-               (list "Kawa 3.1.1" @tt{kawa -C} "69 s")
-               (list "CHICKEN 6.1.0" @tt{csc -O3} "72 s")
-               (list "Guile 3.0.9" "the compiler of Guile" "77 s"))]
+               (list "Gambit 4.9.8" @tt{gsc -exe} "58 s")
+               (list "Kawa 3.1.1" @tt{kawa -C} "67 s")
+               (list "CHICKEN 6.1.0" @tt{csc -O3} "75 s")
+               (list "Guile 3.0.9" "the compiler of Guile" "97 s"))]
 
-Elapsed times of one run, on the same computer (Linux, power profile @italic{performance}), measured in December 2026; they are precise to about 2 s. Optimize-level 2 is the default of Chez Scheme, and @tt{csc -O3} the most optimized level of CHICKEN that keeps the checks. Some Schemes have also an unsafe mode, without the checks of the types: an argument of a wrong type is no longer an error, the result is undefined. These modes are not compared here.
+Elapsed times, the mean of two runs, on the same computer (Linux, power profile @italic{performance}), measured in December 2026. Each run is alone, on the performance cores of the processor, and starts after the processor has cooled down to the same temperature: a hot processor lowers its frequency, and a long run is then up to 20 % slower. The two runs of a Scheme differ by about 1 s, 5 s for Gambit. Optimize-level 2 is the default of Chez Scheme, @tt{csc -O3} the most optimized level of CHICKEN that keeps the checks, and @tt{gsc} without declarations the safe mode of Gambit. Some Schemes have also an unsafe mode, without the checks of the types: an argument of a wrong type is no longer an error, the result is undefined. These modes are not compared here.
 
 In Racket the network is an object of a class, and the version 3 of the program (@tt{examples/racket/exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt}) takes 22 s: its methods read the fields of the class (@racket[z], @racket[z̃], @racket[M], @racket[ᐁ]) in the loops, and a field of a Racket class costs much more to read than a local variable. The version 4 reads them once at the beginning of the methods, in local variables of the same name, as the ports read the fields of their record once (see @secref["annotation-example"]); it gives the same results, 2.2 times faster. The rest of the gap with Chez Scheme comes from Racket itself: its @racket[vector-ref] and @racket[vector-set!] check that the vector is not an impersonator.
 
