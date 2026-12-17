@@ -691,7 +691,7 @@ ANNOTATION-ON
 			 (cons (vector x) (vector (sin x))))}  ; use pairs in Scheme instead of vectors in Python
 
 {Ltest <- (vector-ec (:list x (list-ec (s42: n 10) ; vectors,lists by eager comprehension (SRFI 42)
-				       (uniform {(- pi) / 2} {pi / 2})))
+				       (uniform {- pi / 2} {pi / 2})))
 		     (cons (vector x) (vector (sin x))))}  ; use pairs in Scheme instead of vectors in Python
 
 

@@ -2059,6 +2059,10 @@ Elapsed times, the mean of two runs, on the same computer (Linux, power profile 
 
 In Racket the network is an object of a class, and the version 3 of the program (@tt{examples/racket/exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt}) takes 22 s: its methods read the fields of the class (@racket[z], @racket[z̃], @racket[M], @racket[ᐁ]) in the loops, and a field of a Racket class costs much more to read than a local variable. The version 4 reads them once at the beginning of the methods, in local variables of the same name, as the ports read the fields of their record once (see @secref["annotation-example"]); it gives the same results, 2.2 times faster. The rest of the gap with Chez Scheme comes from Racket itself: its @racket[vector-ref] and @racket[vector-set!] check that the vector is not an impersonator.
 
+@bold{The same program in Python.} The network exists also in Python, in the repository @hyperlink["https://github.com/damien-mattei/AI_Deep_Learning"]{AI_Deep_Learning}: the same network (1, 70, 70, 1), the same parameters (50 000 iterations, η = 0.01, @racket[atan] and @racket[tanh], 10 000 examples) and the same algorithm, measured in the same way. With a class of matrices written in Python (@tt{exo_retropropagationNhidden_layers_matrix_v2.py}, @tt{python3.11 -O}), SINE takes 133 s.
+
+The gap between Scheme+ and Python comes from the type annotation (@secref["annotation"]). With it, an operation on floats becomes the operation of the Scheme on floats (@racket[fl+], @racket[fl*]...) and the access to an element of a vector a direct access; Python checks the types of the values at each operation. Without the annotation the same Scheme+ program is about 15 times slower.
+
 @subsection[#:tag "annotation-on"]{Activating the pass}
 
 @defidform[ANNOTATION-ON]{
