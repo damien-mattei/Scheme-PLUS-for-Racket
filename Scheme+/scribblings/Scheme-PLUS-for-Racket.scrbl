@@ -2064,6 +2064,23 @@ In Racket the network is an object of a class, and the version 3 of the program 
 
 The gap between Scheme+ and Python comes from the type annotation (@secref["annotation"]). With it, an operation on floats becomes the operation of the Scheme on floats (@racket[fl+], @racket[fl*]...) and the access to an element of a vector a direct access; Python checks the types of the values at each operation. Without the annotation the same Scheme+ program is about 15 times slower.
 
+@bold{The four benchmarks on six Schemes.} The four programs of the first table, in Scheme+ annotated, with each implementation of Scheme+: the same source, the same sizes and the same results everywhere, compiled as for the network SINE, in the safe mode of each Scheme:
+
+@; the table of the four benchmarks on the six Schemes carries an HTML anchor for a link : Scheme-PLUS-for-Racket.html#benchmarks-annotated
+@tabular[#:style (make-style 'boxed (list (attributes '((id . "benchmarks-annotated")))))
+         #:sep @hspace[3]
+         #:column-properties '(left right right right right)
+         #:row-properties '(bottom-border ())
+         (list (list @bold{Scheme+ annotated} @bold{floats: Horner} @bold{matrices} @bold{integers: Syracuse} @bold{trapezoids})
+               (list "Chez Scheme 10.4.1" "186 ms" "582 ms" "353 ms" "21 ms")
+               (list "Racket 9.3 CS" "227 ms" "574 ms" "361 ms" "67 ms")
+               (list "Gambit 4.9.8" "577 ms" "2080 ms" "442 ms" "251 ms")
+               (list "Kawa 3.1.1" "1123 ms" "36.5 s" "769 ms" "545 ms")
+               (list "CHICKEN 6.1.0" "772 ms" "2639 ms" "1266 ms" "628 ms")
+               (list "Guile 3.0.9" "2580 ms" "4880 ms" "2386 ms" "2540 ms"))]
+
+Elapsed times, measured in December 2026 as for the network SINE (each program alone, on the performance cores, after the processor has cooled down): the mean of two series, each the median of 3 runs after a warm-up; the matrices of Kawa, one series. These times are elapsed times and the ones of the first table are CPU times, measured another day: they differ a little for Racket. In Guile the annotation keeps the generic operations, the compiler of Guile does not go faster with the operations on floats. In Kawa the indexes of the matrices are integers of 64 bits, that the Java virtual machine optimizes badly in these loops: with the type @tt{int} of Kawa for them, @tt{(type int i)}, of 32 bits, the matrices take 1.0 s.
+
 @subsection[#:tag "annotation-on"]{Activating the pass}
 
 @defidform[ANNOTATION-ON]{
