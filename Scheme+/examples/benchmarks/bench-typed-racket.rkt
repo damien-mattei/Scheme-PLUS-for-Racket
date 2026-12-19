@@ -53,7 +53,7 @@
                (loop-j (+ j 1)))))
          (loop-i (+ i 1))))
      C))
- (define (matrix-product A B n)
+ #;(define (matrix-product A B n)
    (let ((C (build-vector n (lambda ([i : Index]) (make-vector n 0.0)))))
      (do ((i : Nonnegative-Fixnum 0 (+ i 1))) ((>= i n))
        (let ((Ai (vector-ref A i)) (Ci (vector-ref C i)))
@@ -63,6 +63,14 @@
                                     (+ sum (* a b)))))
                ((>= k n) (vector-set! Ci j sum))))))
      C))
+ (define (matrix-product A B n)
+   (: res (-> Index Index Flonum))
+   (define (res i j) ; the element i j of the product : the inner loop is in its own procedure
+     (let ((Ai (vector-ref A i))) ; the line i of A , read once
+       (do ((k : Nonnegative-Fixnum 0 (+ k 1))
+            (sum : Flonum 0.0 (+ sum (* (vector-ref Ai k) (vector-ref (vector-ref B k) j)))))
+           ((>= k n) sum))))
+   (build-vector n (lambda ([i : Index]) (build-vector n (lambda ([j : Index]) (res i j))))))
  (: bench-matrix (-> Index Index Flonum))
  #;(define (bench-matrix n times)
    (let ((A (make-matrix n 0.5)) (B (make-matrix n 0.25)))

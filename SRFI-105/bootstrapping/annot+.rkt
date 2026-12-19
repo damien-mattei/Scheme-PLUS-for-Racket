@@ -37,6 +37,7 @@
            Scheme+/type
            (only-in Scheme+/source-locations link-form! link-cell! relink-form! enter-form! leave-form!) ; the locations of the code in the source file
            SRFI-105/scheme-types ; static R7RS (scheme base)/(scheme inexact)/core-syntax type table, see scheme-types.rkt
+           SRFI-105/loops ; the loops for , while , do ... while translated into loops with arguments , after the annotation
            SRFI-105/racket-types ; the same for the procedures of Racket not in R7RS , see racket-types.rkt
            (only-in Scheme+/parse-square-brackets parse-square-brackets-arguments-lister-syntax) ; to count the indexes of {M[i j]}
            racket/flonum
@@ -44,6 +45,7 @@
            (only-in racket/port open-output-nowhere)) ; the port of the debug traces when they are off
 
   (provide annot
+           annot-and-loops ; annot , then the translation of the loops (loops.rkt)
            type-for-repl ; (:print-type expr) at the REPL
            remove-expr
            init-annot-data
@@ -1101,7 +1103,10 @@
           ((or (quote-or-quasi? (car s)) ; (quote ...) , (quasiquote ...)
                (SYNTAX-QUOTE-op? (car s))) ; (syntax ...) , (quasisyntax ...) , (quote-syntax ...)
            s)
-          ((annotation-marker? (car s)) (link-form! (remove-annotation-markers (cdr s)) s))
+          #;((annotation-marker? (car s)) (link-form! (remove-annotation-markers (cdr s)) s))
+          ((or (annotation-marker? (car s)) ; and the markers LOOPS-ON , LOOPS-OFF
+               (loops-marker? (car s)))
+           (link-form! (remove-annotation-markers (cdr s)) s))
           #;(else (cons (remove-annotation-markers (car s))
                       (remove-annotation-markers (cdr s))))
           (else (link-cell! (cons (remove-annotation-markers (car s)) ; the copy keeps the locations of the source
@@ -1345,13 +1350,16 @@
   ; after it are dropped (no code follows them). Otherwise the forms will be put in a module by the caller and the
   ; markers stay between the forms.
   (define (insert-top-level-markers-in-module forms)
-    {code := (filter (λ (f) (not (annotation-marker? f))) forms)}
+    #;{code := (filter (λ (f) (not (annotation-marker? f))) forms)}
+    {marker? := (λ (f) (or (annotation-marker? f) (loops-marker? f)))} ; the pragmas of the loops too
+    {code := (filter (λ (f) (not (marker? f))) forms)}
     (cond ((null? code) '()) ; only pragmas , no code
           ((and (null? (cdr code))
                 (pair? (car code))
                 (eq? 'module (car (car code))))
            {modul := (car code)}
-           {markers-before := (take-while annotation-marker? forms)}
+           #;{markers-before := (take-while annotation-marker? forms)}
+           {markers-before := (take-while marker? forms)}
            #;(list (append (list (first modul) (second modul) (third modul)) ; (module name language
                          markers-before
                          (cdddr modul))) ; body ...)
@@ -2820,7 +2828,11 @@
           ; The marker itself is removed from the code.
           ((annotation-marker? (first L))
            (parameterize ((annotation-active? (eq? (first L) annotation-on-symbol)))
-             (process-lst-for-annot (rest L) ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)))
+             #;(process-lst-for-annot (rest L) ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+             {processed-rest := (process-lst-for-annot (rest L) ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)}
+             (if (and (keep-regions?) (not (null? processed-rest))) ; for the translation of the loops (see annot-and-loops)
+                 (cons (if (annotation-active?) annotation-on-region annotation-off-region) processed-rest)
+                 processed-rest)))
           (else ; it should be a non empty list
             (define fst (first L))
             (define rst (rest L))
@@ -4051,6 +4063,17 @@
                                 (if {(length entry) = 3} (first entry) '(?))))
                       {ovrld-table[name]})
         '()))
+
+  ; #t when the annotation is followed by the translation of the loops : process-lst-for-annot leaves a marker of region
+  ; instead of each pragma ANNOTATION-ON / ANNOTATION-OFF , the loops are translated only in the regions ANNOTATION-ON
+  (define keep-regions? (make-parameter #f))
+
+  ; the annotation , then the loops for , while and do ... while translated into loops with arguments (SRFI-105/loops) :
+  ; the entry procedure of the readers and of the converters
+  (define (annot-and-loops s ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst)
+    {annotated := (parameterize ((keep-regions? #t))
+                    (annot s ovrld-ht ovrld-ht-n-ary ovrld-ht-proc annot-ht-lst))}
+    (translate-loops annotated #t relink-form! (annotation-active?)))
 
   ; annotate a level of expression
   ; we also need for agument some hash tables , possibly multiples

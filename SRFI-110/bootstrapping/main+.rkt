@@ -44,6 +44,7 @@
 	 setup/getinfo ; for parsing info.rkt
 	 racket/pretty
          SRFI-105/annot+
+         (only-in SRFI-105/loops loops-on-at-repl? process-loops-pragma) ; the pragmas LOOPS-ON / LOOPS-OFF at the REPL
          srfi/69 ; basic hash tables , brings compatibility on hash tables between scheme implementations
          Scheme+/operators-list
          (only-in Scheme+/source-locations reset-source-locations! datum->located-syntax call-with-located-errors)
@@ -293,7 +294,7 @@
                  (not (null? result))) ; no need to parse annotations of a no code module
 	    (let (#;(parsed-annotated-module (annot result-modul ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst))
 		  (parsed-annotated-module (call-with-located-errors ; an error of the annotation pass : at the location of the form it was processing
-					    (lambda () (annot result-modul ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)))))
+					    (lambda () (annot-and-loops result-modul ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)))))
 	      (newline)
 	      (newline)
               (when annot-debug
@@ -433,6 +434,10 @@
       (ensure-annotation-tables!))
     (set! result '(values)))
 
+  ; a pragma LOOPS-ON / LOOPS-OFF alone : the loops of the rest of the session are translated or not (SRFI-105/loops)
+  (when (process-loops-pragma result)
+    (set! result '(values)))
+
   ; the pragmas CARE-OF-QUOTES-ON / CARE-OF-QUOTES-OFF : the last one read acts on the rest of the session (Scheme+/care-of-quotes)
   (unless (eof-object? result)
     (set! result (process-care-of-quotes-repl result)))
@@ -458,7 +463,8 @@
       (if (get-annot-flag)
 	  ; in the REPL the last pragma read in the file acts on the rest of the session : the expression is in an ANNOTATION-ON region
 	  (let ((parsed-annotated-result (parameterize ((annotation-active? #t))
-					   (annot result ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst))))
+					   ((if loops-on-at-repl? annot-and-loops annot) ; LOOPS-ON , LOOPS-OFF
+					    result ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst))))
 	    (newline)
             (display "Parsed annotations. :") (newline)
 	    (display "Annotation data of REPL for src=") (display src) (newline)

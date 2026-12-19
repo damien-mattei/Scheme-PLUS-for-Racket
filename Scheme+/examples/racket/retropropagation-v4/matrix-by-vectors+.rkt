@@ -76,6 +76,7 @@ ANNOTATION-ON
 
   {(n1 p1) <- (dim-matrix-vect M1)}
   {(n2 p2) <- (dim-matrix-vect M2)}
+  (type ℕ p1) ; the test {k < p1} of the loop below is typed (fx<)
   ;; (display "multiply-matrix-matrix : n1=") (display n1) (newline)
   ;; (display "multiply-matrix-matrix : p1=") (display p1) (newline)
   ;; (display "multiply-matrix-matrix : n2=") (display n2) (newline)

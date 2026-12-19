@@ -94,7 +94,7 @@
 			   (car forms)
 			   `(module aschemeplusprogram racket ,@forms)))) ; as in main.rkt the annotation parser gets a module
 	   (init-annot-data ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)
-	   (let ((annotated (annot modul ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)))
+	   (let ((annotated (annot-and-loops modul ovrld-ht ovrld-ht-n-arity ovrld-ht-proc annot-ht-lst)))
 	     (if module-form?
 		 (list annotated)
 		 (cdddr annotated))))) ; remove the envelope (module aschemeplusprogram racket ...) : keep the forms of the file

@@ -1313,7 +1313,7 @@ As in C, @racket[(break)] leaves the loop and @racket[(continue)] goes to the ne
 'stop
 }|
 
-As for @racket[return] in @racket[def], @racket[for] takes a continuation (@racket[call/cc]) only when @racket[break] or @racket[continue] is written in the loop: one for the whole loop with @racket[break], one at each turn with @racket[continue], which makes the loop more than 10 times slower. Without them, @racket[for] is a simple loop, almost as fast as a @racket[do]. A @racket[break] or a @racket[continue] produced by another macro is not seen, and a @racket[break] of an inner @racket[for] gives also a continuation to the outer one.
+As for @racket[return] in @racket[def], @racket[for] takes a continuation (@racket[call/cc]) only when @racket[break] or @racket[continue] is written in the loop: one for the whole loop with @racket[break], one at each turn with @racket[continue], which makes the loop more than 10 times slower. Without them, @racket[for] is a simple loop, and the type annotation makes its variables arguments of the loop (see @secref["loops-annotation"]). A @racket[break] or a @racket[continue] produced by another macro is not seen, and a @racket[break] of an inner @racket[for] gives also a continuation to the outer one.
 
 Note about Scheme+ for Racket: the @racket[for] described above replaces the original @racket[for] of Racket: rename the original as below to use it, with the sequences of Racket (@racket[range], @racket[in-range], @racket[reverse]). The @racket[in-range] and @racket[reversed] of Scheme+ described below, written for the other Scheme implementations, are not exported by @racket[Scheme+] for Racket: Racket already has them (its @racket[in-range] gives the numbers one by one, without building a list). They stay in the module @racket[Scheme+/range].
 
@@ -2032,13 +2032,13 @@ A local variable hides the type of an outer variable of the same name: the type 
          #:sep @hspace[3]
          #:column-properties '(left right right right right right)
          #:row-properties '(bottom-border ())
-         (list (list @bold{program (same source)} @bold{Scheme} @bold{Scheme+} @bold{Scheme+ annotated} @bold{Typed Racket} @bold{gain})
-               (list "floats: Horner, sigmoid, 2·10⁷" "882 ms" "860 ms" "241 ms" "239 ms" "3.7 ×")
-               (list "matrices 200×200, 20 products" "1206 ms" "1206 ms" "691 ms" "654 ms" "1.7 ×")
-               (list "integers: Syracuse up to 10⁶" "1053 ms" "1060 ms" "407 ms" "415 / 1168 ms" "2.6 ×")
-               (list "trapezoids, 2·10⁷ steps" "378 ms" "377 ms" "72 ms" "72 ms" "5.3 ×"))]
+         (list (list @bold{program} @bold{Scheme} @bold{Scheme+} @bold{Scheme+ annotated} @bold{Typed Racket} @bold{gain})
+               (list "floats: Horner, sigmoid, 2·10⁷" "798 ms" "852 ms" "223 ms" "222 ms" "3.6 ×")
+               (list "matrices 200×200, 20 products" "949 ms" "1489 ms" "632 ms" "594 ms" "1.5 ×")
+               (list "integers: Syracuse up to 10⁶" "949 ms" "970 ms" "366 ms" "352 / 994 ms" "2.6 ×")
+               (list "trapezoids, 2·10⁷ steps" "331 ms" "376 ms" "57 ms" "68 ms" "5.8 ×"))]
 
-CPU times with Racket 9.3, the median of 3 series of 7 runs; the gain is the one of Scheme+ annotated over Scheme (Typed Racket on the integers: @racket[Fixnum] / @racket[Integer]). The sources of these benchmarks are in the sub-directory @bold{examples/benchmarks/} of Scheme+: @tt{racket run-benchmarks.rkt} runs all the versions.
+CPU times with Racket 9.3, the median of 3 series of 7 runs, each program alone on the performance cores of the processor after it has cooled down; the gain is the one of Scheme+ annotated over Scheme (Typed Racket on the integers: @racket[Fixnum] / @racket[Integer]). Scheme is @tt{bench-scheme.rkt}; the two columns of Scheme+ are the same program in infix, with its loops @racket[for] and @racket[while], without the annotation (@tt{bench-infix+.rkt}) and with it (@tt{bench-infix-annotated+.rkt}). The sources of these benchmarks are in the sub-directory @bold{examples/benchmarks/} of Scheme+: @tt{racket run-benchmarks.rkt} runs all the versions.
 
 @bold{Scheme+ on six Schemes.} The same program runs with Scheme+ for Racket, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Guile"]{Guile}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Kawa"]{Kawa}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chicken"]{CHICKEN}, for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Chez"]{Chez Scheme} and for @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-for-Gambit"]{Gambit}: the retropropagation with vectors of vectors of floats (@tt{exo_retropropagationNhidden_layers_matrix_v3_by_vectors} in the ports, its version 4 @tt{examples/racket/retropropagation-v4/exo_retropropagationNhidden_layers_matrix_v4_by_vectors+.rkt} in Racket, see @secref["annotation-example"]), compiled, with the type annotation, in the safe mode of each Scheme (the types of the arguments are checked). The time is the one of the learning of its network SINE (50 000 iterations):
 
@@ -2050,13 +2050,13 @@ CPU times with Racket 9.3, the median of 3 series of 7 runs; the gain is the one
          (list (list @bold{Scheme} @bold{compiled by} @bold{SINE})
                (list "Chez Scheme 10.4.1" @elem{@tt{compile-program}, optimize-level 2} "7 s")
                (list "Racket 9.3 CS" @tt{raco make} "10 s")
-               (list "Gambit 4.9.8" @tt{gsc -exe} "58 s")
+               (list "Gambit 4.9.8" @tt{gsc -exe} "22 s")
                (list "Kawa 3.1.1" @tt{kawa -C} "67 s")
                (list "CHICKEN 6.1.0" @tt{csc -O3} "75 s")
                (list "Guile 3.0.9" "the compiler of Guile" "97 s")
                (list @italic{Python 3.11, for comparison} @tt{python3.11 -O} "133 s"))]
 
-Elapsed times, the mean of two runs, on the same computer (Linux, power profile @italic{performance}), measured in December 2026. Each run is alone, on the performance cores of the processor, and starts after the processor has cooled down to the same temperature: a hot processor lowers its frequency, and a long run is then up to 20 % slower. The two runs of a Scheme differ by about 1 s, 5 s for Gambit. Optimize-level 2 is the default of Chez Scheme, @tt{csc -O3} the most optimized level of CHICKEN that keeps the checks, and @tt{gsc} without declarations the safe mode of Gambit. Some Schemes have also an unsafe mode, without the checks of the types: an argument of a wrong type is no longer an error, the result is undefined. These modes are not compared here.
+Elapsed times, the mean of two runs, on the same computer (Linux, power profile @italic{performance}), measured in December 2026. Each run is alone, on the performance cores of the processor, and starts after the processor has cooled down to the same temperature: a hot processor lowers its frequency, and a long run is then up to 20 % slower. The two runs of a Scheme differ by about 1 s. Optimize-level 2 is the default of Chez Scheme, @tt{csc -O3} the most optimized level of CHICKEN that keeps the checks, and @tt{gsc} without declarations the safe mode of Gambit. Some Schemes have also an unsafe mode, without the checks of the types: an argument of a wrong type is no longer an error, the result is undefined. These modes are not compared here.
 
 In Racket the network is an object of a class, and the version 3 of the program (@tt{examples/racket/exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt}) takes 22 s: its methods read the fields of the class (@racket[z], @racket[z̃], @racket[M], @racket[ᐁ]) in the loops, and a field of a Racket class costs much more to read than a local variable. The version 4 reads them once at the beginning of the methods, in local variables of the same name, as the ports read the fields of their record once (see @secref["annotation-example"]); it gives the same results, 2.2 times faster. The rest of the gap with Chez Scheme comes from Racket itself: its @racket[vector-ref] and @racket[vector-set!] check that the vector is not an impersonator.
 
@@ -2064,7 +2064,7 @@ In Racket the network is an object of a class, and the version 3 of the program 
 
 The gap between Scheme+ and Python comes from the type annotation (@secref["annotation"]). With it, an operation on floats becomes the operation of the Scheme on floats (@racket[fl+], @racket[fl*]...) and the access to an element of a vector a direct access; Python checks the types of the values at each operation. Without the annotation the same Scheme+ program is about 15 times slower.
 
-@bold{The four benchmarks on six Schemes.} The four programs of the first table, in Scheme+ annotated, with each implementation of Scheme+: the same source, the same sizes and the same results everywhere, compiled as for the network SINE, in the safe mode of each Scheme:
+@bold{The four benchmarks on six Schemes.} The four programs of the first table, in Scheme+ annotated, with each implementation of Scheme+: the same source, the same sizes and the same results everywhere, compiled as for the network SINE, in the safe mode of each Scheme (for CHICKEN with the option @tt{-no-trace} too, see below). It is @tt{bench-infix-annotated+} in the directory @bold{examples/benchmarks/} of each version of Scheme+:
 
 @; the table of the four benchmarks on the six Schemes carries an HTML anchor for a link : Scheme-PLUS-for-Racket.html#benchmarks-annotated
 @tabular[#:style (make-style 'boxed (list (attributes '((id . "benchmarks-annotated")))))
@@ -2072,14 +2072,33 @@ The gap between Scheme+ and Python comes from the type annotation (@secref["anno
          #:column-properties '(left right right right right)
          #:row-properties '(bottom-border ())
          (list (list @bold{Scheme+ annotated} @bold{floats: Horner} @bold{matrices} @bold{integers: Syracuse} @bold{trapezoids})
-               (list "Chez Scheme 10.4.1" "186 ms" "582 ms" "353 ms" "21 ms")
-               (list "Racket 9.3 CS" "227 ms" "574 ms" "361 ms" "67 ms")
-               (list "Gambit 4.9.8" "577 ms" "2080 ms" "442 ms" "251 ms")
-               (list "Kawa 3.1.1" "1123 ms" "36.5 s" "769 ms" "545 ms")
-               (list "CHICKEN 6.1.0" "772 ms" "2639 ms" "1266 ms" "628 ms")
-               (list "Guile 3.0.9" "2580 ms" "4880 ms" "2386 ms" "2540 ms"))]
+               (list "Chez Scheme 10.4.1" "179 ms" "600 ms" "352 ms" "52 ms")
+               (list "Racket 9.3 CS" "208 ms" "630 ms" "364 ms" "56 ms")
+               (list "Gambit 4.9.8" "536 ms" "1852 ms" "616 ms" "331 ms")
+               (list "Kawa 3.1.1" "91 ms" "1070 ms" "229 ms" "16 ms")
+               (list "CHICKEN 6.1.0" "806 ms" "3408 ms" "1233 ms" "700 ms")
+               (list "Guile 3.0.9" "2510 ms" "4495 ms" "2362 ms" "2552 ms"))]
 
-Elapsed times, measured in December 2026 as for the network SINE (each program alone, on the performance cores, after the processor has cooled down): the mean of two series, each the median of 3 runs after a warm-up; the matrices of Kawa, one series. These times are elapsed times and the ones of the first table are CPU times, measured another day: they differ a little for Racket. In Guile the annotation keeps the generic operations, the compiler of Guile does not go faster with the operations on floats. In Kawa the indexes of the matrices are integers of 64 bits, that the Java virtual machine optimizes badly in these loops: with the type @tt{int} of Kawa for them, @tt{(type int i)}, of 32 bits, the matrices take 1.0 s.
+Elapsed times, measured in December 2026 as for the network SINE (each program alone, on the performance cores, after the processor has cooled down): the mean of two series, each the median of 3 runs after a warm-up (the matrices of Gambit take from 1.7 to 2.0 s from one series to the other). These times are elapsed times, the ones of the first table are CPU times. In Guile the annotation keeps the generic operations: @tt{fl+} is there a procedure of a library, that checks its arguments and calls the generic @tt{+}, and the compiler of Guile compiles this @tt{+} inline. CHICKEN is compiled by @tt{csc -O3 -no-trace}: without @tt{-no-trace}, @tt{csc} records each call, a turn of a loop included, for the call history shown after an error; the checks of the types stay.
+
+The product of matrices has its inner loop in a procedure of its own, as in the matrix library of the neural network:
+
+@codeblock|{
+(define (matrix-product A B n)
+  (type #(#(flonum?)) A B) ; vectors of vectors of floats
+  (type ℕ n)
+  (define (res i j) ; the element i j of the product
+    (type ℕ i j)
+    {Ai <+ A[i]} ; the line i of A, read once
+    {sum <+ 0.0}
+    (for ({k <+ 0} {k < n} {k := k + 1})
+      (type ℕ k)
+      {sum := sum + Ai[k] * B[k][j]})
+    sum)
+  (build-vector n (lambda (i) (build-vector n (lambda (j) (res i j))))))
+}|
+
+This helps Kawa: with the three nested loops in one procedure, the Java virtual machine can not compile them while they run, and interprets them (36.5 s instead of about 1 s). How the annotation compiles the loop @racket[for] is described in @secref["loops-annotation"].
 
 @subsection[#:tag "annotation-on"]{Activating the pass}
 
@@ -2646,6 +2665,48 @@ Compared to the search at run time, this divides by about 2 the time of the lear
 @defform*[((require-overload-square-brackets getter setter! (pred-obj pred-coord ...))
            (require-overload-square-brackets (return-predicate) getter setter! (pred-obj pred-coord ...)))]{The same for square brackets overloaded with @racket[overload-square-brackets] in another module (see @secref["square-brackets-annotation"]): same forms as @racket[overload-square-brackets], a pure no-op at run time. The return predicate can be given here even if the module that defines the overload does not give it: a general library of matrices can contain exact numbers, while the matrices of the program that imports it are matrices of flonums.}
 
+@subsection[#:tag "loops-annotation"]{Loops}
+
+The variables of the loops @racket[for], @racket[while] and @racket[do] ... @racket[while] of Scheme+ are modified at each turn by an assignment, and many compilers of Scheme are slow on a variable that is assigned. In a region @racket[ANNOTATION-ON] the parser translates these loops, after the annotation, into a loop whose variables are arguments, as the @racket[do] of R7RS:
+
+@codeblock|{
+(define (sum-vector v n)
+  (type #(flonum?) v)
+  (type ℕ n)
+  {sum <+ 0.0}
+  (for ({k <+ 0} {k < n} {k := k + 1})
+    (type ℕ k)
+    {sum := sum + v[k]})
+  sum)
+
+;; code generated:
+;; (define (sum-vector v n)
+;;   (<+ sum 0.0)
+;;   (let $loop$ (($sum$ sum) (k 0))
+;;     (if (fx< k n)
+;;       ($loop$ (fl+ $sum$ ($bracket-apply-vector-natural$ v k)) (fx+ k 1))
+;;       (set! sum $sum$)))
+;;   sum)
+}|
+
+The program does not change. In Racket the integers of the benchmarks (@secref["benchmarks"]) are about 3 times faster with this translation.
+
+The choice is made for each variable. A variable becomes an argument of the loop if:
+@itemlist[
+  @item{it is defined in the procedure that contains the loop;}
+  @item{the loop assigns it (@racket[:=], @racket[<-] or @racket[set!]) directly in its body, or in the update of @racket[for]: not in an @racket[if], a @racket[when] or an inner loop;}
+  @item{no @racket[lambda] uses it.}]
+
+The other variables are assigned as before: in a loop with @litchar{(when {v[k] > 0.0} {count := count + 1})}, @racket[k] becomes an argument and @racket[count] does not. A loop that contains @racket[break] or @racket[continue], and a loop written outside of any procedure, are not translated; @racket[return] is accepted.
+
+@bold{Limits.} If a procedure called in the loop keeps its continuation (@racket[call/cc]) and goes back to it several times, it finds the variables as they were at the time of the call, as with the @racket[do] of R7RS, and not with their last values. And a macro of another file that keeps a variable of the loop in a @racket[lambda] is not seen by the parser. @racket[LOOPS-OFF] is for these cases.
+
+@defidform[LOOPS-OFF]{The pragma that stops the translation of the loops, by region as @racket[ANNOTATION-OFF]: until @racket[LOOPS-ON] or the end of the list where it is written. The types are still used. It is written in the body of a module or of a procedure, or at the top level of the file before the module form; in the body of a loop it has no effect.}
+
+@defidform[LOOPS-ON]{The pragma that starts the translation again. It is the state at the beginning of each file.}
+
+The versions of Scheme+ for Guile, CHICKEN, Chez Scheme and Gambit translate the loops in the same way. Scheme+ for Kawa does not: the Java virtual machine compiles its loops better with the assigned variables, and the two pragmas have no effect there.
+
 @subsection[#:tag "annotation-example"]{A complete example}
 
 The deep learning program @tt{examples/racket/retropropagation-v4/exo_retropropagationNhidden_layers_matrix_v4_by_vectors+.rkt} (back propagation in a neural network with N hidden layers, whose matrices are the vectors of vectors of floats of @tt{examples/racket/retropropagation-v4/matrix-by-vectors+.rkt}) uses every construct above : @racket[ANNOTATION-ON], @racket[require-overload-square-brackets] and @racket[require-overload-operator] for the square brackets and the @racket[·] of the matrices of @tt{matrix-by-vectors+.rkt}, overloading of @racket[+] for vectors and of the procedure @racket[uniform], and many @racket[type] annotations on the network fields (@racket[z], @racket[z̃], @racket[M], @racket[ᐁ], ...) and on the local variables of the inner loops. It is the program of the times given at the beginning of this section.
@@ -2934,7 +2995,9 @@ define (binomial n k)
 
 A pragma is a bare symbol written in the source code and recognized by the Curly Infix reader (SRFI-105 or SRFI-110) while it reads the file, not by the Racket compiler: it does not remain in the code.
 
-Scheme+ has two pragmas, @racket[ANNOTATION-ON] and @racket[ANNOTATION-OFF], which turn the type annotation and inference pass on or off, by region (the rest of the list where they are written), see @secref["annotation-on"].
+The pragmas @racket[ANNOTATION-ON] and @racket[ANNOTATION-OFF] turn the type annotation and inference pass on or off, by region (the rest of the list where they are written), see @secref["annotation-on"].
+
+The pragmas @racket[LOOPS-ON] and @racket[LOOPS-OFF] turn on or off, by region too, the translation of the loops made after the annotation, see @secref["loops-annotation"].
 
 The pragmas @racket[CARE-OF-QUOTES-ON] and @racket[CARE-OF-QUOTES-OFF] act by region too, on the quoted lists. With @racket[CARE-OF-QUOTES-ON], the state at the beginning of each file, the quotes are respected: a quoted list is data (see @secref["both"]). @racket[CARE-OF-QUOTES-OFF] opens a region for the symbolic computation: the quoted and quasiquoted lists are infix expressions, at all levels, with the precedence of the operators; in a quasiquote the parts @litchar{,…} and @litchar{,@"@"…} are code and stay as written. The region goes until @racket[CARE-OF-QUOTES-ON] or the end of the list where the pragma is written (written in the body of a procedure, it ends with this body); written at the top level of the file, before the module form, it acts on the whole module.
 

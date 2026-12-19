@@ -6,6 +6,7 @@
            (rename-in setup/getinfo (get-info get-collection-info))
            racket/pretty
            SRFI-105/annot+
+           (only-in SRFI-105/loops loops-on-at-repl? process-loops-pragma)
            srfi/69
            Scheme+/operators-list
            (only-in
@@ -193,7 +194,7 @@
           (let ((parsed-annotated-module
                  (call-with-located-errors
                   (lambda ()
-                    (annot
+                    (annot-and-loops
                      result-modul
                      ovrld-ht
                      ovrld-ht-n-arity
@@ -302,6 +303,7 @@
     (when (process-annotation-pragma result)
       (when (get-annot-flag) (ensure-annotation-tables!))
       (set! result '(values)))
+    (when (process-loops-pragma result) (set! result '(values)))
     (unless (eof-object? result)
       (set! result (process-care-of-quotes-repl result)))
     (unless (eof-object? result)
@@ -320,7 +322,7 @@
           (let ((parsed-annotated-result
                  (parameterize
                   ((annotation-active? #t))
-                  (annot
+                  ((if loops-on-at-repl? annot-and-loops annot)
                    result
                    ovrld-ht
                    ovrld-ht-n-arity

@@ -62,7 +62,7 @@
                (loop-j (+ j 1)))))
          (loop-i (+ i 1))))
      C))
- (define (matrix-product A B n)
+ #;(define (matrix-product A B n)
    (type fixnum? n)
    (let ((C (build-vector n (lambda (i) (make-vector n 0.0)))))
      (do ((i 0 (+ i 1))) ((>= i n))
@@ -78,6 +78,18 @@
              (type fixnum? k)
              (type flonum? sum)))))
      C))
+ (define (matrix-product A B n)
+   (type #(#(flonum?)) A B) ; vectors of vectors of floats
+   (type fixnum? n)
+   (define (res i j) ; the element i j of the product : the inner loop is in its own procedure
+     (type fixnum? i j)
+     (let ((Ai (vector-ref A i))) ; the line i of A , read once
+       (do ((k 0 (+ k 1))
+            (sum 0.0 (+ sum (* (vector-ref Ai k) (vector-ref (vector-ref B k) j)))))
+           ((>= k n) sum)
+         (type fixnum? k)
+         (type flonum? sum))))
+   (build-vector n (lambda (i) (build-vector n (lambda (j) (res i j))))))
  #;(define (bench-matrix n times)
    (type fixnum? n times)
    (let ((A (make-matrix n 0.5)) (B (make-matrix n 0.25)))
