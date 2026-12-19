@@ -57,7 +57,7 @@ A Scheme+ program can be compiled to JavaScript with [RacketScript](https://gith
 
 The type annotation and inference system to improve speed to top is now available, see version 18.0 below.
 
-**Changes of version 22.1:**
+**Changes of version 23.0:**
 
 The loops `for` , `while` and `do ... while` of Scheme+ are faster with the type annotation : in a region `ANNOTATION-ON` the parser translates them into loops whose variables are arguments , as the `do` of R7RS , instead of variables modified by an assignment at each turn (the integers of the benchmarks are about 3 times faster). The program does not change. The new pragmas `LOOPS-OFF` and `LOOPS-ON` stop and start this translation by region. The conditions and the limits are in the section [Loops](https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html#%28part._loops-annotation%29) of the manual , and the translation is made by `SRFI-105/loops.rkt`. The benchmarks are written with these loops and measured again.
 
