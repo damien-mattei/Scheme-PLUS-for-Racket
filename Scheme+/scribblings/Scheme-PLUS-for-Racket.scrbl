@@ -2050,13 +2050,17 @@ CPU times with Racket 9.3, the median of 3 series of 7 runs, each program alone 
          (list (list @bold{Scheme} @bold{compiled by} @bold{SINE})
                (list "Chez Scheme 10.4.1" @elem{@tt{compile-program}, optimize-level 2} "7 s")
                (list "Racket 9.3 CS" @tt{raco make} "10 s")
-               (list "Gambit 4.9.8" @tt{gsc -exe} "22 s")
-               (list "Kawa 3.1.1" @tt{kawa -C} "67 s")
+               (list "Gambit 4.9.8" @elem{@tt{gsc -exe}, run with @tt{GAMBOPT=min-heap=400M}} "17 s")
+               (list "Gambit 4.9.8" @tt{gsc -exe} "21 s")
+               (list "Guile 3.0.9" @elem{the compiler of Guile, run with @tt{GC_INITIAL_HEAP_SIZE=400000000}} "55 s")
+               (list "Kawa 3.1.1" @tt{kawa -C} "67 s")
                (list "CHICKEN 6.1.0" @tt{csc -O3} "75 s")
-               (list "Guile 3.0.9" "the compiler of Guile" "97 s")
-               (list @italic{Python 3.11, for comparison} @tt{python3.11 -O} "133 s"))]
+               (list "Guile 3.0.9" "the compiler of Guile" "85 s")
+               (list @italic{Python 3.11, for comparison} @tt{python3.11 -O} "133 s"))]
 
-Elapsed times, the mean of two runs, on the same computer (Linux, power profile @italic{performance}), measured in December 2026. Each run is alone, on the performance cores of the processor, and starts after the processor has cooled down to the same temperature: a hot processor lowers its frequency, and a long run is then up to 20 % slower. The two runs of a Scheme differ by about 1 s. Optimize-level 2 is the default of Chez Scheme, @tt{csc -O3} the most optimized level of CHICKEN that keeps the checks, and @tt{gsc} without declarations the safe mode of Gambit. Some Schemes have also an unsafe mode, without the checks of the types: an argument of a wrong type is no longer an error, the result is undefined. These modes are not compared here.
+Elapsed times, the mean of two runs (six for Gambit, whose times vary more), on the same computer (Linux, power profile @italic{performance}), measured in December 2026. Each run is alone, on the performance cores of the processor, and starts after the processor has cooled down to the same temperature: a hot processor lowers its frequency, and a long run is then up to 20 % slower. The two runs of a Scheme differ by 1 to 3 s, the six of Gambit by up to 6 s. Optimize-level 2 is the default of Chez Scheme, @tt{csc -O3} the most optimized level of CHICKEN that keeps the checks, and @tt{gsc} without declarations the safe mode of Gambit. Some Schemes have also an unsafe mode, without the checks of the types: an argument of a wrong type is no longer an error, the result is undefined. These modes are not compared here.
+
+Guile and Gambit have two rows. They start with a small heap, and the garbage collector runs very often in this program. With 400 MB at the start, by an environment variable (@tt{GC_INITIAL_HEAP_SIZE} for Guile, @tt{GAMBOPT} for Gambit), Guile takes about a third less time and Gambit about a fifth less, without any change in the program. The other Schemes have similar settings, but they gain nothing with them, as tried with 5000 iterations: Kawa and CHICKEN take about the same time, Chez Scheme and Racket are slower. They are measured with their default memory.
 
 In Racket the network is an object of a class, and the version 3 of the program (@tt{examples/racket/exo_retropropagationNhidden_layers_matrix_v3_by_vectors+.rkt}) takes 22 s: its methods read the fields of the class (@racket[z], @racket[z̃], @racket[M], @racket[ᐁ]) in the loops, and a field of a Racket class costs much more to read than a local variable. The version 4 reads them once at the beginning of the methods, in local variables of the same name, as the ports read the fields of their record once (see @secref["annotation-example"]); it gives the same results, 2.2 times faster. The rest of the gap with Chez Scheme comes from Racket itself: its @racket[vector-ref] and @racket[vector-set!] check that the vector is not an impersonator.
 
