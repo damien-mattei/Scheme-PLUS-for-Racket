@@ -1,4 +1,11 @@
 <body>
+  <div align="center" style="border: 2px solid #00aaaa; padding: 10px; margin: 15px;">
+    <p style="text-align: center;"><b>This page describes an old version of Scheme+ (9.8).</b></p>
+    <p style="text-align: center;"><font size="+2"><b><a href="https://damien-mattei.github.io/Scheme-PLUS-for-Racket/Scheme-PLUS-for-Racket.html">The
+    current documentation of Scheme+ for Racket is here</a></b></font></p>
+    <p style="text-align: center;">All the versions of Scheme+ (Racket, Guile, Kawa, CHICKEN, Chez Scheme, Gambit):
+    <a href="https://github.com/damien-mattei/Scheme-PLUS">github.com/damien-mattei/Scheme-PLUS</a></p>
+  </div>
   <p>
       <br>
   </p>
