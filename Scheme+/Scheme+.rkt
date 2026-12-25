@@ -80,11 +80,12 @@
 
    ;; iteration
    for continue break
-   for-basic
-   for-next
-   for-basic/break
-   for-basic/break-cont
-   for/break-cont
+   ;; no more exported (not in the manual , kept in for-next-step.rkt) :
+   #;for-basic
+   #;for-next
+   #;for-basic/break
+   #;for-basic/break-cont
+   #;for/break-cont
    for-each-in
 
    ;; sequence
