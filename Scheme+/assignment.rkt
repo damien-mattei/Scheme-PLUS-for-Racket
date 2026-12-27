@@ -6,16 +6,16 @@
 ;; Copyright 2023-2025 Damien MATTEI
 
 ;; This program is free software: you can redistribute it and/or modify
-;; it under the terms of the GNU General Public License as published by
+;; it under the terms of the GNU Lesser General Public License as published by
 ;; the Free Software Foundation, either version 3 of the License, or
 ;; (at your option) any later version.
 
 ;; This program is distributed in the hope that it will be useful,
 ;; but WITHOUT ANY WARRANTY; without even the implied warranty of
 ;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-;; GNU General Public License for more details.
+;; GNU Lesser General Public License for more details.
 
-;; You should have received a copy of the GNU General Public License
+;; You should have received a copy of the GNU Lesser General Public License
 ;; along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 ;; note: modified with AI agentic
@@ -3223,26 +3223,21 @@
 
 
 
-;; this version can set values for arrays,hash tables,etc
-;; it uses the Scheme+R6RS assignment operator: <-
-(define-syntax set!-values-plus
-  (syntax-rules ()
-    ((_ (var var* ...) exp)
-     (call-with-values
-       (lambda () exp)
-       (lambda (value . rest)
-         (<- var value) ;; instead of set! i use the Scheme+R6RS assignment operator
-         (set!-values-plus (var* ...) (apply values rest)))))
-    ((_ () exp)
-     (call-with-values
-       (lambda () exp)
-       (lambda () (values)))))) ; nothing to do!
-
-;; (define x)
-;; (define y)
-;; (define z)
-;; (set!-values (x y z) (values 0 1 2))
-;; (pk x y z)
+;; assign several values , to variables , elements of vectors , etc , with the assignment operator of Scheme+ : <-
+;; the values are first kept in temporary variables : with a wrong number of values nothing is assigned
+;; > (define T (vector 0 0 0))
+;; > (define x 0)
+;; > (set!-values-plus (x ($bracket-apply$ T 1)) (values 2 7))
+;; > (list x T)
+;; '(2 #(0 7 0))
+(define-syntax (set!-values-plus stx)
+  (syntax-case stx ()
+    ((_ (var ...) expr)
+     (with-syntax (((tmp ...) (generate-temporaries #'(var ...))))
+       #'(let-values (((tmp ...) expr))
+	   (<- var tmp)
+	   ...
+	   (values)))))) ; no result
 
 
 ;; this define a variable or if it already exists set it to '()
