@@ -1,6 +1,8 @@
 # Scheme-PLUS-for-Racket
 Scheme+ for DrRacket by Damien Mattei.
 
+**Try Scheme+ in your browser, with nothing to install: https://damien-mattei.github.io/Scheme-PLUS-REPL/**
+
 Install as a package with the [package manager](https://pkgs.racket-lang.org/package/Scheme-PLUS-for-Racket) (could be a 24 hours delay from github.com to pkgs.racket-lang.org) or from Github source code. One package contains everything : Scheme+ , the readers SRFI 105 (curly infix) and SRFI 110 (sweet-expressions) , and the languages curly-infix and infix-sweet (`raco pkg install Scheme-PLUS-for-Racket`).
 
 The documentation is here (for Racket but generally works also for other Scheme implementations):
