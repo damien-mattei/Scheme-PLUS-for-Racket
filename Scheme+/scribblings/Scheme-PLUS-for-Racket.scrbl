@@ -229,6 +229,7 @@ Here the parsing process is activated by the encountering of curly parenthesis {
 @section[#:tag "installation"]{Scheme+ Installation and Dependencies}
 
 Scheme+ can be installed via the Racket Package system or downloaded from Github. See the links at the top of this page.
+To try Scheme+ without installing anything, use its @hyperlink["https://damien-mattei.github.io/Scheme-PLUS-REPL/"]{REPL in the browser} (see @secref["webassembly"]).
 Scheme+ is designed to be used with the package curly-infix or with SRFI-105 for Racket which is a curly infix reader also available in the same way described above.
 As an alternative to SRFI 105 you can also use SRFI 110, which reads also the sweet-expressions: Scheme+ can then be written with indentation instead of parenthesis, see the documentation of SRFI 110.
 
@@ -3113,6 +3114,93 @@ The differences and the limits:
   @item{Do not compile Scheme+ itself (@tt{raco setup}, @tt{raco make}) with the variable @tt{SCHEME_PLUS_RACKETSCRIPT=1}: its compiled files would hold the code for RacketScript, and in Racket the square brackets on the hash tables of SRFI 69 and on the arrays of SRFI 25 would no longer work. A program of the user compiled by @tt{raco make} with this variable runs in Racket with the same results, but each @racket[return] is slower: compile it again without the variable.}
   @item{A module of the user that exports two variables whose names are not valid in JavaScript (as @racket[≤] and @racket[≥]) cannot be loaded: RacketScript gives them the same JavaScript name (each unknown character becomes @tt{_}), see the @hyperlink["https://github.com/racketscript/racketscript/issues/345"]{issue 345}. Scheme+ itself defines its procedures with ASCII names (the names as @racket[≤] are macros that write them), so it is not concerned.}
   @item{With the JavaScript of the page (@tt{racketscript/interop}): a variable at the level of the module keeps its name in JavaScript, so do not name it as a global object of JavaScript (@tt{document}, @tt{window} ...): it would hide this object. Scheme+ and @tt{racketscript/interop} both export @racket[$>]: rename the one of RacketScript, @racket[(require (rename-in racketscript/interop ($> js-call)))] (see @tt{examples/racketscript/mandelbrot-canvas+.rkt}).}]
+
+@section[#:tag "webassembly"]{Scheme+ in a web page with WebAssembly}
+
+Scheme+ for Racket runs in a web browser, with nothing to install: @hyperlink["https://damien-mattei.github.io/Scheme-PLUS-REPL/"]{an editor and a REPL of Scheme+}, with examples to run and to change. It is not a translation to JavaScript: it is Racket itself, compiled to @hyperlink["https://webassembly.org/"]{WebAssembly} by the project @hyperlink["https://github.com/bradlord/racket-wasm-backend"]{racket-wasm}, with Scheme+ and its libraries. The programs run in the browser of the visitor, the site has no server code.
+
+The same files put a Scheme+ program in any web site, for example this page with @hyperlink["https://damien-mattei.github.io/Scheme-PLUS-REPL/mandelbrot.html"]{the Mandelbrot set}, where a click zooms in the picture. There are three steps, without installing Racket:
+
+@itemlist[#:style 'ordered
+  @item{Copy the files listed in @hyperlink["https://github.com/damien-mattei/Scheme-PLUS-REPL/blob/main/USE-IN-YOUR-SITE.md"]{Use Scheme+ in your own web site} next to the page.}
+  @item{Write the program, a usual Scheme+ program: what it displays goes to the page, and @racket[read-line] waits for a line sent by the page.}
+  @item{Run it from the page with the JavaScript function @tt{runSchemePlus}.}]
+
+The program, @tt{program+.rkt}:
+
+@codeblock|{
+#lang reader SRFI-105
+(require Scheme+)
+
+(displayln "Give me a number.")
+{line ⥆ (read-line)}
+(while (string? line)
+  {x ⥆ (string->number line)}
+  (if x
+      (printf "~a ² + 1 = ~a\n" x {x ² + 1})
+      (displayln "This is not a number."))
+  {line ← (read-line)})
+}|
+
+The page:
+
+@verbatim|{
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My page</title>
+  <script src="./isolate.js"></script>
+</head>
+<body>
+  <pre id="output"></pre>
+  <form id="form"><input id="number"> <button>Send</button></form>
+
+  <script type="module">
+    import { runSchemePlus } from "./scheme-plus.js";
+
+    const output = document.getElementById("output");
+    const source = await (await fetch("./program+.rkt")).text();
+
+    if (globalThis.crossOriginIsolated) { // else isolate.js is reloading the page
+      const program = runSchemePlus(source, {
+        onText: (text) => output.append(text),
+      });
+      document.getElementById("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const number = document.getElementById("number").value;
+        program.send(number + "\n"); // read by (read-line)
+      });
+    }
+  </script>
+</body>
+</html>
+}|
+
+With the number @tt{5} the page shows @tt{5 ² + 1 = 26}.
+
+A program can also draw: @racket[(display-bm bitmap)], from @tt{web-repl/display-bm}, sends to the page a bitmap made with @racketmodname[racket/draw], received by the handler @tt{onImage}.
+
+WebAssembly or RacketScript (see @secref["racketscript"]):
+
+@tabular[#:style 'boxed
+         #:sep @hspace[3]
+         #:column-properties '(left left left)
+         #:row-properties '(bottom-border ())
+         (list (list @bold{ } @bold{WebAssembly} @bold{RacketScript})
+               (list "language" "Racket, with all of Scheme+" "a part of Racket")
+               (list "numbers" "the ones of Racket" "the ones of JavaScript, or slower exact ones")
+               (list "type annotation" "works" "not to be used")
+               (list "first visit" "about 40 MB, and a start of several seconds" "small files")
+               (list "the page" "exchanges text and pictures with the program" "can be changed by the program itself")
+               (list "to build it" "nothing to install" "Racket, RacketScript and Node.js"))]
+
+The limits:
+@itemlist[
+  @item{Racket is interpreted there (bytecode): it is much slower than Racket installed on the computer.}
+  @item{The libraries available are Racket, the SRFI, R6RS, R7RS, @tt{rackunit}, @racketmodname[racket/draw] and @tt{pict}; not @tt{plot}, @tt{math} or @tt{racket/gui}. A program is made of one file.}
+  @item{The browsers only allow it on a page served by https (or on the local computer) with two special HTTP headers. On a host where they cannot be set, as GitHub Pages, the script @tt{isolate.js} replaces them.}
+  @item{From its source, a program is converted and compiled at each visit. The page @hyperlink["https://damien-mattei.github.io/Scheme-PLUS-REPL/compile.html"]{compile.html} compiles it once in the browser, and the compiled file starts faster.}]
 
 @section[#:tag "example"]{Place to find Scheme+ programs and examples}
 
